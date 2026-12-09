@@ -1,0 +1,84 @@
+{
+  "training": [
+    "Spielberg",
+    "Monza",
+    "Budapest",
+    "Austin"
+  ],
+  "validation": [
+    "Catalunya"
+  ],
+  "test": [
+    "Melbourne",
+    "Sakhir"
+  ],
+  "groups": [
+    [
+      "Monza",
+      "Spielberg"
+    ],
+    [
+      "Budapest",
+      "Austin"
+    ]
+  ],
+  "weights": {
+    "progress": 1.0,
+    "finish": 50.0,
+    "collision": 60.0,
+    "time": 1.5
+  },
+  "track_curvature_p95": {
+    "Spielberg": 0.1868669090967079,
+    "Monza": 0.18600510476510163,
+    "Budapest": 0.28564472809463587,
+    "Austin": 0.36038388463079646
+  },
+  "lidar_beams": 54,
+  "lidar_fov_deg": 270.0,
+  "seed": 19,
+  "steps": 12288,
+  "cases": 50,
+  "note": "",
+  "simulator": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+  "maps": "b95c4eff766f6367d66b310ea20cd2c9563712c0",
+  "rollout_steps": 6144,
+  "eval_every": 6144,
+  "training_speed_cap": 20.0,
+  "training_stall_penalty": 20.0,
+  "learning_rate": null,
+  "frames": 4,
+  "speed_cap": 20.0,
+  "stall_penalty": 20.0,
+  "map_pace": 8.0,
+  "map_observation": true,
+  "straight_boost": 0.0,
+  "narrow_corridor": false,
+  "corridor_assist": false,
+  "assist_gain": 1.0,
+  "adaptive_throttle": false,
+  "calibrated_from": "C:\\Users\\ASUS\\Desktop\\수업\\26-2\\강화학습\\프로젝트\\f1tenth-rl-project-main\\runs\\map_straight20",
+  "baseline_speed_cap": 20.0,
+  "calibration_completion_floor": {
+    "Catalunya": 1.0,
+    "Spielberg": 1.0,
+    "Monza": 1.0,
+    "Budapest": 1.0,
+    "Austin": 1.0,
+    "Melbourne": 1.0,
+    "Sakhir": 1.0
+  },
+  "calibration_tracks": [
+    "Catalunya",
+    "Spielberg",
+    "Monza",
+    "Budapest",
+    "Austin",
+    "Melbourne",
+    "Sakhir"
+  ],
+  "speed_step": null,
+  "fallback_step": null,
+  "speed_limit": null,
+  "straight_cruise": 20.0
+}
