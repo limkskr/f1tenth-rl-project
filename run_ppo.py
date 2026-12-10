@@ -24,6 +24,8 @@ MAP_COMMIT = "b95c4eff766f6367d66b310ea20cd2c9563712c0"
 TRAIN = ("Spielberg", "Monza", "Budapest", "Austin")
 VALID = ("Catalunya",)
 TEST = ("Melbourne", "Sakhir")
+# TEST is the historical comparison pair, already used during controller calibration.
+FINAL_TRACKS = ("Silverstone", "Spa")
 DT, CONTROL_REPEAT = 0.01, 8
 EVAL_CASES = 10
 BEAMS = np.linspace(0, 1079, 54, dtype=np.int32)
@@ -31,6 +33,8 @@ ANGLES = -135 + 270 * BEAMS / 1079
 STRAIGHT_BEAMS = np.abs(ANGLES) <= 10
 GUIDANCE_BEAMS = np.abs(ANGLES) <= 35
 GUIDANCE_SINES = np.sin(np.radians(ANGLES[GUIDANCE_BEAMS]))
+PATCH_FORWARD, PATCH_LEFT = (axis.ravel() for axis in np.meshgrid(
+    np.linspace(-1., 15., 64, endpoint=False) + 0.125, np.linspace(-4., 4., 64, endpoint=False) + 0.0625, indexing="ij"))
 FRAME_SIZE = len(BEAMS) + 1
 WINDOW = math.ceil(3 / (DT * CONTROL_REPEAT))
 GRACE = math.ceil(2 / (DT * CONTROL_REPEAT))
@@ -49,7 +53,8 @@ def prepare_assets(track):
         files[name] = sim + name
     for suffix in ("_map.png", "_map.yaml", "_centerline.csv"):
         name = track + suffix
-        files[name] = maps + track + "/" + name
+        directory = "Mexico%20City" if track == "MexicoCity" else track
+        files[name] = maps + directory + "/" + name
     for name, url in files.items():
         dest = ASSETS / name
         if dest.is_file():
@@ -73,8 +78,11 @@ class TrackEnv(gym.Env):
 
     def __init__(self, seed, tracks, weights, frames=1, speed_cap=20.0, stall_penalty=0.0,
                  straight_boost=0.0, narrow_corridor=False, corridor_assist=False, assist_gain=1.0,
-                 adaptive_throttle=False, map_pace=0.0, map_observation=False, straight_cruise=13.0):
+                 adaptive_throttle=False, map_pace=0.0, map_observation=False, straight_cruise=13.0,
+                 residual_mode="legacy", final_test=False):
         super().__init__()
+        if set(tracks).intersection(FINAL_TRACKS) and not final_test:
+            raise ValueError("Reserved track: use the frozen final-test protocol.")
         self.weights = weights
         self.speed_cap = speed_cap
         self.stall_penalty = stall_penalty
@@ -84,6 +92,14 @@ class TrackEnv(gym.Env):
         self.assist_gain = assist_gain
         self.adaptive_throttle = adaptive_throttle
         self.map_pace = map_pace
+        self.residual_mode = residual_mode
+        self.vary_training_starts = False
+        self.corner_start_fraction = 0.0
+        if residual_mode == "direct" and (map_pace or map_observation or straight_boost or
+                                          adaptive_throttle or corridor_assist or straight_cruise != 13.0):
+            raise ValueError("Direct PPO uses the occupancy image only. Disable planner and driving assists.")
+        if residual_mode in ("wide", "off") and not map_pace:
+            raise ValueError("Residual modes require a mapped controller.")
         if straight_cruise > 13 and not map_pace:
             raise ValueError("Increasing straight cruise requires a map-based controller (--map-pace).")
         self.straight_cruise = straight_cruise
@@ -91,7 +107,8 @@ class TrackEnv(gym.Env):
         self.profile_track = None
         self.frames = deque(maxlen=frames)
         self.history = deque(maxlen=WINDOW + 1)
-        self.observation_space = gym.spaces.Box(0, 1, shape=(FRAME_SIZE * frames + 4 * map_observation,), dtype=np.float32)
+        extra = 16 * 16 + 1 if residual_mode == "direct" else 4 * map_observation
+        self.observation_space = gym.spaces.Box(0, 1, shape=(FRAME_SIZE * frames + extra,), dtype=np.float32)
         self.track = None
         self.order = []
         self.exposure = {t: dict(starts=0, steps=0, collisions=0, stalls=0, finishes=0) for t in tracks}
@@ -128,7 +145,7 @@ class TrackEnv(gym.Env):
             self.sim.set_map(str(ASSETS / f"{self.track}_map.yaml"), ".png")
             self.scanners[self.track] = RaceCar.scan_simulator
         RaceCar.scan_simulator = self.scanners[self.track]
-        if self.map_pace and self.profile_track != self.track:
+        if self.map_pace and self.residual_mode != "direct" and self.profile_track != self.track:
             scanner = RaceCar.scan_simulator
             x, y = (self.points - scanner.origin[:2]).T
             cols = np.floor((x * scanner.orig_c + y * scanner.orig_s) / scanner.map_resolution).astype(int)
@@ -159,7 +176,16 @@ class TrackEnv(gym.Env):
         curvature = 2 * lateral / max(dx * dx + dy * dy, 1e-6)
         pursuit = math.atan((PARAMS["lf"] + PARAMS["lr"]) * curvature)
         yaw_error = speed * curvature - self.raw["ang_vels_z"][0]
-        steering = np.clip(pursuit + 0.035 * yaw_error + 0.002 * steer, PARAMS["s_min"], PARAMS["s_max"])
+        if self.residual_mode == "wide":
+            steer_delta = 0.04 * steer
+            speed_factor = 1.0 + (0.30 if throttle < 0 else 0.12) * throttle
+        elif self.residual_mode == "off":
+            steer_delta, speed_factor = 0.0, 1.0
+        else:
+            steer_delta, speed_factor = 0.002 * steer, 0.99 + 0.01 * throttle
+        self.steer_delta_sum += abs(float(steer_delta))
+        self.speed_factor_sum += float(speed_factor)
+        steering = np.clip(pursuit + 0.035 * yaw_error + steer_delta, PARAMS["s_min"], PARAMS["s_max"])
         i, _ = self.ahead_segment(0.10 * speed)
         cruise = 13.0
         if self.straight_cruise > cruise:
@@ -169,8 +195,8 @@ class TrackEnv(gym.Env):
             visible = np.clip((clearance - 5.0) / 5.0, 0.0, 1.0)
             aligned = max(0.0, 1.0 - abs(steering) / 0.07)
             cruise += (self.straight_cruise - cruise) * road * visible * aligned
-        target = min(cruise, self.profile[i]) * (0.99 + 0.01 * throttle)
-        return float(steering), float(min(target, speed + 1.5))
+        target = min(cruise, self.profile[i]) * speed_factor
+        return float(steering), float(min(target, speed + 1.5, self.speed_cap))
 
     def observation(self):
         scan = np.clip(np.asarray(self.raw["scans"][0])[BEAMS], 0, 12) / 12
@@ -180,7 +206,24 @@ class TrackEnv(gym.Env):
         while len(self.frames) < self.frames.maxlen:
             self.frames.append(frame)
         obs = np.concatenate(self.frames)
-        if self.map_observation:
+        if self.residual_mode == "direct":
+            # Sample occupancy pixels in the vehicle frame and average-pool the crop.
+            # Neither centerline geometry nor planned speeds enter this observation.
+            scanner = self.scanners[self.track]
+            yaw = self.raw["poses_theta"][0] - scanner.origin[2]
+            c, s = math.cos(yaw), math.sin(yaw)
+            x = self.raw["poses_x"][0] - scanner.origin[0]
+            y = self.raw["poses_y"][0] - scanner.origin[1]
+            col = (x * scanner.orig_c + y * scanner.orig_s + c * PATCH_FORWARD - s * PATCH_LEFT) / scanner.map_resolution
+            row = (-x * scanner.orig_s + y * scanner.orig_c + s * PATCH_FORWARD + c * PATCH_LEFT) / scanner.map_resolution
+            col, row = np.floor(col).astype(int), np.floor(row).astype(int)
+            inside = (row >= 0) & (row < scanner.map_height) & (col >= 0) & (col < scanner.map_width)
+            patch = np.zeros(len(row), dtype=np.float32)
+            patch[inside] = scanner.map_img[row[inside], col[inside]] / 255.
+            yaw_rate = np.clip(self.raw["ang_vels_z"][0] / 6, -1, 1)
+            pixels = patch.reshape(16, 4, 16, 4).mean(axis=(1, 3)).ravel()
+            obs = np.concatenate((obs, pixels, np.array([0.5 + 0.5 * yaw_rate], dtype=np.float32)))
+        elif self.map_observation:
             preview = [self.profile[self.ahead_segment(d)[0]] / self.speed_cap for d in (0, 3, 8, 16)]
             obs = np.concatenate((obs, np.asarray(preview, dtype=np.float32)))
         return obs
@@ -194,14 +237,26 @@ class TrackEnv(gym.Env):
         self.segment = idx[i]
         return float(self.arc_index[self.segment] + frac[i] * length[i])
 
+    def next_track(self):
+        if not self.order:
+            self.order = self.np_random.permutation(len(self.groups)).tolist()
+        return str(self.np_random.choice(self.groups[self.order.pop()]))
+
+    def training_index(self):
+        i = int(self.np_random.integers((len(self.points) + 3) // 4) * 4)
+        if self.corner_start_fraction and self.np_random.random() < self.corner_start_fraction:
+            corners = np.flatnonzero(self.curvature >= self.track_curvature_p95[self.track])
+            bend = self.np_random.choice(corners)
+            lead_in = (self.arc_index[bend] - self.np_random.uniform(3., 15.)) % self.length
+            i = int(np.searchsorted(self.arc_index, lead_in, side="right") - 1)
+        return i
+
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
         options = options or {}
         if seed is not None:
             self.order.clear()
-        if not self.order:
-            self.order = self.np_random.permutation(len(self.groups)).tolist()
-        track = str(self.np_random.choice(self.groups[self.order.pop()]))
+        track = self.next_track()
         if track != self.track:
             self.load_geometry(track)
             self.track = track
@@ -209,22 +264,28 @@ class TrackEnv(gym.Env):
         if "index" in options:
             i = options["index"]
         else:
-            i = int(self.np_random.integers((len(self.points) + 3) // 4) * 4)
+            i = self.training_index()
+            if self.vary_training_starts:
+                options = dict(options, initial_speed_mps=self.np_random.uniform(0, 4),
+                               yaw_offset=self.np_random.uniform(-math.radians(8), math.radians(8)))
         yaw = math.atan2(self.vec[i, 1], self.vec[i, 0]) + options.get("yaw_offset", 0)
         self.sim.reset(np.array([[*self.points[i], yaw]]))
         if seed is not None:
             self.sim.agents[0].scan_rng = np.random.default_rng(seed)
-        self.raw = self.sim.step(np.array([[0., 0.]]))
+        start_speed = float(options.get("initial_speed_mps", 0.0))
+        self.sim.agents[0].state[3] = start_speed
+        self.raw = self.sim.step(np.array([[0., start_speed]]))
         if self.raw["collisions"][0]:
             raise RuntimeError(f"Collision at spawn {track}/{i}")
         self.segment = i
-        self.arc = self.project(self.points[i])
+        self.arc = self.project(np.array([self.raw["poses_x"][0], self.raw["poses_y"][0]]))
         self.steps = 0
         self.peak_speed = 0.0
         self.peak_target_speed = 0.0
         self.boosted_steps = 0
         self.straight_speed_sum = 0.0
         self.straight_steps = 0
+        self.steer_delta_sum = self.speed_factor_sum = 0.0
         self.corner_speed_sum = 0.0
         self.progress = self.simulated_seconds = 0.0
         self.peak_pose = self.pose_row()
@@ -234,17 +295,11 @@ class TrackEnv(gym.Env):
         self.exposure[track]["starts"] += 1
         return self.observation(), {}
 
-    def step(self, action):
-        straight = self.curvature[self.segment] < 0.03
-        if straight:
-            self.straight_speed_sum += float(self.raw["linear_vels_x"][0])
-            self.straight_steps += 1
-        else:
-            self.corner_speed_sum += float(self.raw["linear_vels_x"][0])
+    def command(self, action):
         steer, throttle = np.clip(action, -1, 1)
         steering = float(steer * PARAMS["s_max"])
         target = float((1 + throttle) * self.speed_cap / 2)
-        if self.corridor_assist and not self.map_pace:
+        if self.corridor_assist and not self.map_pace and self.residual_mode != "direct":
             ranges = self.frames[-1][:-1]
             clearance = float(ranges[self.forward_beams].min()) * 12
             blend = self.assist_gain * min(0.9, max(0.0, (clearance - 4.0) / 4.0))
@@ -254,7 +309,7 @@ class TrackEnv(gym.Env):
                 wheelbase = PARAMS["lf"] + PARAMS["lr"]
                 guidance = math.atan(2 * wheelbase * heading_sine / 2.0)
                 steering += blend * (guidance - steering)
-        if self.adaptive_throttle and not self.map_pace:
+        if self.adaptive_throttle and not self.map_pace and self.residual_mode != "direct":
             clearance = float(self.frames[-1][:-1][self.forward_beams].min()) * 12
             turn = abs(steering) / PARAMS["s_max"]
             fraction = (1.0 + float(throttle)) / 2.0
@@ -262,15 +317,25 @@ class TrackEnv(gym.Env):
             reserve = max(0.0, (fraction - 0.5) / 0.5) ** 2
             open_space = min(1.0, max(0.0, (clearance - 4.0) / 4.0))
             target = low_speed_gain * fraction + (self.speed_cap - low_speed_gain) * reserve * open_space * (1.0 - turn)
-        if self.straight_boost and not self.map_pace and abs(steering) < 0.14:
+        if self.straight_boost and not self.map_pace and self.residual_mode != "direct" and abs(steering) < 0.14:
             clearance = float(self.frames[-1][:-1][self.forward_beams].min()) * 12
             clearance_factor = min(1.0, max(0.0, (clearance - 4.0) / 3.0))
             steering_factor = 1.0 - abs(steering) / 0.14
             boosted_target = min(self.speed_cap, target + self.straight_boost * clearance_factor * steering_factor)
             self.boosted_steps += int(boosted_target > target)
             target = boosted_target
-        if self.map_pace:
+        if self.map_pace and self.residual_mode != "direct":
             steering, target = self.map_control(steer, throttle)
+        return steering, target
+
+    def step(self, action):
+        straight = self.curvature[self.segment] < 0.03
+        if straight:
+            self.straight_speed_sum += float(self.raw["linear_vels_x"][0])
+            self.straight_steps += 1
+        else:
+            self.corner_speed_sum += float(self.raw["linear_vels_x"][0])
+        steering, target = self.command(action)
         self.peak_target_speed = max(self.peak_target_speed, target)
         control = np.array([[steering, target]])
         start = self.simulated_seconds
@@ -300,6 +365,9 @@ class TrackEnv(gym.Env):
         reward = (w["progress"] * delta + w["finish"] * finished - w["collision"] * collision
                   - self.stall_penalty * stalled - w.get("timeout", 0.0) * expired
                   - w["time"] * (self.simulated_seconds - start))
+        if w.get("wall_cost", 0):
+            clearance = np.min(np.asarray(self.raw["scans"][0])[BEAMS])
+            reward -= w["wall_cost"] * max(0., 1. - clearance / .65) * (self.simulated_seconds - start)
         if straight and not (collision or stalled or expired):
             reward += w.get("straight_pace", 0.0) * delta * max(0.0, speed) / self.speed_cap
         counts = self.exposure[self.track]
@@ -354,13 +422,17 @@ def save_trace(folder, track, case, result, env, path, scans, curves, commands):
     plt.close(fig)
 
 
-def evaluate(model, tracks, weights, cases, folder=None, trace_all=False, case_indices=None, **settings):
+def evaluate(model, tracks, weights, cases, folder=None, trace_all=False, case_indices=None,
+             varied_starts=False, **settings):
     rows = []
     for track in tracks:
         env = TrackEnv(110, [track], weights, **settings)
         for case in range(cases) if case_indices is None else case_indices:
             trace_folder = folder if trace_all or case == 0 else None
             opts = dict(index=case * len(env.points) // cases, yaw_offset=(-1)**case * 0.025)
+            if varied_starts:
+                opts.update(yaw_offset=math.radians((-8, -4, 0, 4, 8)[case % 5]),
+                            initial_speed_mps=(case // 5 + 2 * case) % 5)
             obs, _ = env.reset(seed=110 + case, options=opts)
             path, scans, curves, commands = [], [], [], []
             while True:
@@ -368,7 +440,10 @@ def evaluate(model, tracks, weights, cases, folder=None, trace_all=False, case_i
                     path.append(env.pose_row())
                     scans.append(env.frames[-1][:-1] * 12)
                     curves.append(env.curvature[env.segment])
-                action, _ = model.predict(obs, deterministic=True)
+                if env.residual_mode == "off":
+                    action = (0.0, 0.0)
+                else:
+                    action, _ = model.predict(obs, deterministic=True)
                 obs, _, terminal, expired, info = env.step(action)
                 if trace_folder:
                     commands.append((info["steering_rad"], info["target_speed_mps"]))
@@ -383,9 +458,13 @@ def evaluate(model, tracks, weights, cases, folder=None, trace_all=False, case_i
             else:
                 result = "timeout"
             rows.append(dict(track=track, case=case, result=result, seconds=env.simulated_seconds,
+                             start_index=opts["index"], yaw_offset_rad=opts["yaw_offset"],
+                             initial_speed_mps=opts.get("initial_speed_mps", 0.0),
                              progress=env.progress / env.length, peak_speed_mps=env.peak_speed,
                              peak_target_speed_mps=env.peak_target_speed,
                              boosted_control_fraction=env.boosted_steps / env.steps,
+                             mean_requested_abs_steer_delta_rad=env.steer_delta_sum / env.steps if env.map_pace and env.residual_mode != "direct" else None,
+                             mean_requested_speed_factor=env.speed_factor_sum / env.steps if env.map_pace and env.residual_mode != "direct" else None,
                              corner_mean_mps=(env.corner_speed_sum / (env.steps - env.straight_steps)
                                               if env.steps > env.straight_steps else None),
                              straight_mean_mps=(env.straight_speed_sum / env.straight_steps
@@ -429,7 +508,7 @@ def run_settings(config):
                 corridor_assist=config.get("corridor_assist", False), assist_gain=config.get("assist_gain", 1.0),
                 adaptive_throttle=config.get("adaptive_throttle", False),
                 map_pace=config.get("map_pace", 0.0), map_observation=config.get("map_observation", False),
-                straight_cruise=config.get("straight_cruise", 13.0))
+                straight_cruise=config.get("straight_cruise", 13.0), residual_mode=config.get("residual_mode", "legacy"))
 
 
 def validation_rank(summary):
@@ -450,11 +529,18 @@ def train(args, output):
         settings = dict(frames=args.frames, speed_cap=8.0, stall_penalty=20.0)
         weights = dict(progress=1.0, finish=50.0, collision=20.0, time=0.1)
         cases = args.cases
-    for key in ("progress", "finish", "collision", "time", "timeout", "straight_pace"):
+    for key in ("progress", "finish", "collision", "time", "timeout", "straight_pace", "wall_cost"):
         value = getattr(args, key)
         if value is not None:
             weights[key] = value
     baseline_settings = settings.copy()
+    if args.residual_mode:
+        if source and (args.residual_mode == "direct") != (settings["residual_mode"] == "direct"):
+            raise ValueError("Direct control changes observation and action semantics. Train a new direct model first.")
+        settings["residual_mode"] = args.residual_mode
+        baseline_settings["residual_mode"] = args.residual_mode
+    if settings.get("residual_mode") == "off":
+        raise ValueError("Training needs an active residual policy; select --residual-mode wide or legacy.")
     if args.map_pace is not None:
         settings.update(map_pace=args.map_pace, map_observation=settings.get("map_observation", not source))
     if args.straight_cruise is not None:
@@ -467,37 +553,67 @@ def train(args, output):
         settings["straight_boost"] = args.straight_boost
     output.mkdir(parents=True, exist_ok=False)
     env = TrackEnv(args.seed, tracks, weights, **settings)
+    env.vary_training_starts = args.vary_starts
+    env.corner_start_fraction = args.corner_starts
     config = dict(training=tracks, validation=VALID, test=TEST, groups=env.groups, weights=weights,
                   track_curvature_p95=env.track_curvature_p95, lidar_beams=len(BEAMS),
                   lidar_fov_deg=float(ANGLES[-1] - ANGLES[0]),
-                  seed=args.seed, steps=args.steps, cases=cases, note=args.note,
+                  seed=args.seed, steps=args.steps, cases=cases, note=args.note, training_varied_starts=args.vary_starts,
+                  training_corner_start_fraction=args.corner_starts,
                   simulator=SIM_COMMIT, maps=MAP_COMMIT, rollout_steps=args.rollout_steps,
                   eval_every=args.eval_every, training_speed_cap=settings["speed_cap"],
                   training_stall_penalty=settings["stall_penalty"], learning_rate=args.learning_rate,
                   **baseline_settings)
     if source:
         config["resume_from"] = str(source.resolve())
+    if env.residual_mode == "direct":
+        config.update(map_input="egocentric_occupancy_pixels_16x16", historical_comparison=TEST,
+                      reserved_final_test=FINAL_TRACKS)
     write_json(output / "config.json", config)
     history, best = [], None
     if source:
         overrides = {} if args.learning_rate is None else dict(learning_rate=args.learning_rate)
         model = PPO.load(source / "best.zip", env=env, device="cpu", seed=args.seed,
                          n_steps=args.rollout_steps, **overrides)
-        baseline = metrics(evaluate(model, VALID, weights, cases, **baseline_settings))
+        if args.scan_features:
+            from photo_policy import PhotoPolicy, ScanPhotoPolicy, transfer_photo_weights
+            if type(model.policy) is not PhotoPolicy:
+                raise ValueError("Scan-feature transfer expects an original photo PPO parent.")
+            parent = model
+            model = PPO(ScanPhotoPolicy, env, seed=args.seed, n_steps=args.rollout_steps,
+                        batch_size=128, device="cpu", policy_kwargs=dict(parent.policy_kwargs, scan_scale=args.scan_scale,
+                                                                         freeze_image_actor=args.freeze_image_actor),
+                        learning_rate=parent.learning_rate)
+            transfer_photo_weights(parent, model)
+            config["scan_features_init"] = "zero; PPO updates only"
+        baseline = metrics(evaluate(model, VALID, weights, cases, varied_starts=args.vary_starts, **baseline_settings))
         best = validation_rank(baseline)
+        if args.residual_mode == "wide":
+            # Select among fine-tuned checkpoints; keep the pre-training score for comparison.
+            best = None
         model.save(output / "best.zip")
         history.append(dict(step=model.num_timesteps, speed_cap=baseline_settings["speed_cap"], **baseline))
         write_json(output / "validation.json", history)
         print(history[-1], flush=True)
     else:
-        model = PPO("MlpPolicy", env, seed=args.seed, n_steps=args.rollout_steps, batch_size=128, device="cpu",
+        direct = env.residual_mode == "direct"
+        from photo_policy import PhotoPolicy
+        model = PPO(PhotoPolicy if direct else "MlpPolicy", env, seed=args.seed, n_steps=args.rollout_steps, batch_size=128, device="cpu",
                     learning_rate=args.learning_rate if args.learning_rate is not None else 3e-4,
-                    policy_kwargs=dict(net_arch=dict(pi=[64, 64], vf=[64, 64])))
+                    policy_kwargs=dict(net_arch=dict(pi=[64, 64], vf=[64, 64]), log_std_init=-3.4 if direct else 0.0))
+        if direct:
+            with torch.no_grad():
+                model.policy.action_net.bias[1] = -0.55
+                model.policy.log_std.copy_(torch.tensor([-1.8, -1.3]))
+            initial = metrics(evaluate(model, VALID, weights, cases, varied_starts=args.vary_starts, **settings))
+            history.append(dict(step=0, phase="untrained", **initial))
+            write_json(output / "validation.json", history)
+            print(history[-1], flush=True)
     end_step = model.num_timesteps + args.steps
     while model.num_timesteps < end_step:
         model.learn(min(args.eval_every, end_step - model.num_timesteps), reset_num_timesteps=False)
         try:
-            rows = evaluate(model, VALID, weights, cases, **settings)
+            rows = evaluate(model, VALID, weights, cases, varied_starts=args.vary_starts, **settings)
         finally:
             env.activate_map()
         m = metrics(rows)
@@ -549,6 +665,10 @@ def search_speed(args, output, pool):
     cases = args.cases
     baseline_cap = args.start_speed_cap if args.start_speed_cap is not None else settings["speed_cap"]
     settings["speed_cap"] = baseline_cap
+    if args.residual_mode:
+        if (args.residual_mode == "direct") != (settings["residual_mode"] == "direct"):
+            raise ValueError("Direct control requires a trained direct-policy checkpoint.")
+        settings["residual_mode"] = args.residual_mode
     if args.map_pace is not None:
         settings["map_pace"] = args.map_pace
     if args.straight_cruise is not None:
@@ -576,7 +696,7 @@ def search_speed(args, output, pool):
     baseline = None
     prior_calibration = source / "speed_calibration.json"
     baseline_rows = None
-    if (not args.all_tracks and args.straight_cruise is None and args.map_pace is None and args.assist_gain is None and not (args.narrow_corridor or args.corridor_assist or args.adaptive_throttle)
+    if (not args.all_tracks and args.residual_mode is None and args.straight_cruise is None and args.map_pace is None and args.assist_gain is None and not (args.narrow_corridor or args.corridor_assist or args.adaptive_throttle)
             and args.straight_boost is None and cases == config["cases"]
             and prior_calibration.is_file()):
         for trial in json.loads(prior_calibration.read_text(encoding="utf-8")):
@@ -652,6 +772,7 @@ def evaluate_run(output, gifs=False, cases=None, workers=1, recorded_rows=None, 
     folder = output / "evaluation"
     folder.mkdir(exist_ok=True)
     splits = ("training", "validation", "test")
+    trace_each_test_case = settings["residual_mode"] != "direct"
     if recorded_rows is not None and not gifs:
         for split in splits:
             save_evaluation(folder, split, [row for row in recorded_rows if row["track"] in config[split]])
@@ -666,11 +787,12 @@ def evaluate_run(output, gifs=False, cases=None, workers=1, recorded_rows=None, 
         if pool is not None:
             jobs = {track: pool.submit(evaluate_track, checkpoint, track, weights, trace_cases, settings,
                                        folder if gifs or track in config["test"] else None,
-                                       track in config["test"]) for track in tracks}
+                                       trace_each_test_case and track in config["test"]) for track in tracks}
         for split in splits:
             if pool is None:
                 rows = evaluate(model, config[split], weights, trace_cases,
-                                folder if gifs or split == "test" else None, trace_all=split == "test", **settings)
+                                folder if gifs or split == "test" else None,
+                                trace_all=trace_each_test_case and split == "test", **settings)
             else:
                 rows = [row for track in config[split] for row in jobs[track].result()]
             if recorded_rows is not None:
@@ -685,7 +807,7 @@ def evaluate_run(output, gifs=False, cases=None, workers=1, recorded_rows=None, 
             if fastest is not None and fastest["case"] != 0:
                 track, case = fastest["track"], fastest["case"]
                 trace = folder / f"{track}_{case}.npz"
-                if recorded_rows is not None or track not in config["test"]:
+                if recorded_rows is not None or track not in config["test"] or not trace_each_test_case:
                     if model is None:
                         model = PPO.load(checkpoint, device="cpu")
                     evaluate(model, [track], weights, cases, folder, trace_all=True,
@@ -718,6 +840,7 @@ def main():
     parser.add_argument("--stall-penalty", type=float)
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--map-pace", type=float, help="Enable mapped braking and tracking with this lateral acceleration budget (m/s^2)")
+    parser.add_argument("--residual-mode", choices=["legacy", "off", "wide", "direct"], help="Mapped control mode; direct lets PPO command both actuators")
     parser.add_argument("--straight-cruise", type=float, help="Maximum mapped cruise target on clear straights (13 to 20 m/s)")
     parser.add_argument("--steps", type=int, default=20480)
     parser.add_argument("--rollout-steps", type=int, choices=[1024, 2048, 4096, 6144], default=2048)
@@ -739,9 +862,25 @@ def main():
     parser.add_argument("--gifs", action="store_true", help="Render case 0 from every evaluated track")
     parser.add_argument("--time", type=float, help="Penalty per simulated second")
     parser.add_argument("--straight-pace", type=float, help="Reward speed-weighted forward progress on straights")
+    parser.add_argument("--wall-cost", type=float, help="Near-wall cost per second, fading to zero at 0.65 m")
+    parser.add_argument("--vary-starts", action="store_true", help="Train with varied yaw and speed; validate using paired varied starts")
+    parser.add_argument("--corner-starts", type=float, default=0., help="Fraction of training resets placed upstream of a tight bend")
+    parser.add_argument("--scan-features", action="store_true", help="Expand an existing direct photo policy with zero-initialized scan features")
+    parser.add_argument("--scan-scale", type=float, default=1., help="Input scaling for newly added scan features")
+    parser.add_argument("--freeze-image-actor", action="store_true", help="Preserve the pretrained image actor during scan-feature transfer")
     for key in ("progress", "finish", "collision", "timeout"):
         parser.add_argument("--" + key, type=float)
     args = parser.parse_args()
+    if not 0 <= args.corner_starts <= 1 or (args.corner_starts and args.stage not in ("train", "run")):
+        parser.error("--corner-starts requires training and a fraction in [0,1]")
+    if args.freeze_image_actor and not args.scan_features:
+        parser.error("--freeze-image-actor requires --scan-features")
+    if not math.isfinite(args.scan_scale) or args.scan_scale <= 0 or (args.scan_scale != 1. and not args.scan_features):
+        parser.error("--scan-scale must be positive and requires --scan-features")
+    if args.scan_features and (args.stage not in ("train", "run") or not args.resume_from):
+        parser.error("--scan-features requires training from an existing photo checkpoint")
+    if args.residual_mode and (args.stage == "evaluate" or (args.residual_mode == "off" and args.stage != "calibrate")):
+        parser.error("Use calibration for off mode; evaluate uses the saved residual mode.")
     if args.straight_cruise is not None and (args.stage == "evaluate" or not 13 <= args.straight_cruise <= 20):
         parser.error("--straight-cruise requires training or calibration and a value in [13,20]")
     if args.map_pace is not None and (args.stage == "evaluate" or not math.isfinite(args.map_pace) or args.map_pace <= 0):
@@ -753,7 +892,7 @@ def main():
         parser.error("--steps and --eval-every must be positive multiples of --rollout-steps")
     if args.cases < 1 or args.workers < 1:
         parser.error("cases and workers must be positive")
-    for key in ("progress", "finish", "collision", "time", "timeout", "stall_penalty", "straight_pace"):
+    for key in ("progress", "finish", "collision", "time", "timeout", "stall_penalty", "straight_pace", "wall_cost"):
         value = getattr(args, key)
         if value is not None and (not math.isfinite(value) or value < 0):
             parser.error(f"--{key.replace('_', '-')} must be finite and nonnegative")

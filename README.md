@@ -1,6 +1,57 @@
 # F1TENTH 자율주행 강화학습
 
-최종 모델은 사전 서킷 지도와 LiDAR를 함께 사용하는 **무충돌 1랩 주행 모델**이다. 지도 기반 제어 코드가 기본 조향과 목표 속도를 계산하고, 다중 트랙에서 학습한 PPO가 이를 보정한다. 차량의 성능 상한은 **20 m/s**다. 최종 평가에서는 7개 트랙에서 각각 50회씩, **350회 모두 충돌 없이 60초 이내에 완주**했다. [최종 설정](runs/map_corner80/config.json) · [저장된 주행 GIF와 평가 기록](runs/map_corner80/evaluation)
+현재 연구 질문은 **사전 점유지도와 차량 위치가 주어질 때, 지도와 센서를 관측한 PPO가 학습·튜닝에 사용하지 않은 형상의 트랙에서 직접 조향과 속도를 결정해 얼마나 잘 완주하는가**이다. 모든 실험의 차량 성능 상한은 **20 m/s**다.
+
+## 지도 관측형 직접 제어 실험
+
+### 12/11 연구 가이드라인 실험
+
+`guideline_experiment.py`는 차량 위치 표시가 없는 **전체 트랙 PNG**를 종횡비를 보존한 64 × 64 이미지로 변환한다. PPO는 이 이미지와 최근 네 프레임의 LiDAR·속도를 입력받는다. 100%에서는 PPO가 두 명령을 직접 출력하고, 50%에서는 매 0.08초마다 지도 제어기와 PPO의 조향·목표 속도 후보를 각각 평균한다. 0%는 지도 제어기 단독이다. 차량 성능 상한 20 m/s와 조향 범위 ±0.4189 rad를 공통 적용한다. 이 절 이후의 기존 차량 주변 이미지 및 지도 보정 모델은 이전 실험이다.
+
+| 구분 | 트랙 |
+|---|---|
+| 학습 | Monza, Shanghai, Spielberg, Hockenheim, MexicoCity, YasMarina, IMS, SaoPaulo, Sepang, Austin, MoscowRaceway, Zandvoort |
+| 검증 | Melbourne, Nuerburgring, BrandsHatch, Oschersleben |
+| 최종 테스트 | Spa, Montreal, Silverstone, Budapest |
+| 예비 | Sakhir, Sochi, Catalunya |
+
+Budapest는 과거 실험의 학습과 튜닝에 사용했다. 이번 실험의 새 정책은 가중치를 처음부터 학습하고, 위 최종 트랙은 이번 학습과 파라미터 선택에서 제외한다. 평가에는 트랙당 호 길이 기준 10개 출발점을 사용한다. 기본 조건은 정지 상태의 ±0.025 rad이고 별도 검증에서 방향 오차 확대와 초기 속도 0~4 m/s를 각각 적용한다. 각 정책의 출발 조건과 평가 시드는 동일하다.
+
+```powershell
+python guideline_experiment.py baseline runs/guideline_baseline_repro --pace 7 8
+python guideline_experiment.py train runs/guideline_trial100 --mode 100 --pace 8 --steps 32768
+python guideline_experiment.py train runs/guideline_trial50 --mode 50 --pace 8 --steps 32768
+python guideline_experiment.py validate runs/guideline_trial100 runs/guideline_trial100_robust
+```
+
+두 PPO 조건은 같은 시드와 환경 스텝을 사용한다. 기본 보상은 진행 1 m당 +1점, 완주 +50점, 충돌 −30점, 경과 1초당 −0.5점, 정체 −20점이다. 제한 시간은 트랙 1 m당 2초를 제어 스텝으로 올림한 값이다. 검증 완주 수가 같은 체크포인트는 둘 다 완주한 출발 조건의 랩타임으로 비교한다.
+
+LiDAR 거리는 12 m로 제한한다. `train --resume-from <모델폴더> --sensor-frames 4` 또는 `--sensor-frames 8`로 LiDAR와 속도 이력 길이를 비교할 수 있다. 두 실험 모두 옵티마이저를 초기화하고 PPO의 기존 정책 가중치를 유지한다. 8프레임 모델에서 추가된 과거 입력의 가중치는 0으로 시작한다. 50%와 100% 양쪽에 같은 이력 길이, 보상, 추가 학습 예산을 적용하고 0% 기준선과 동일한 트랙별 10개 출발 조건으로 비교한다.
+
+마모 실험은 `train --wear`로 잔여 내구도를 센서 관측에 추가한다. 기본 마모율은 **주행 거리 1 m당 0.004점**이다. 여기에 속도와 코너 부담을 곱하고, 내구도 70 미만에서 접지력을 점진적으로 내린다. 초기 내구도 35와 0은 이미 마모된 타이어를 가정한 가혹 조건이다. 65% 그립 하한과 마모율은 시뮬레이션 가정이며 실차 측정으로 확정한 값은 아니다. `--wear-rate`를 기록해 수치 변경 전후를 구분한다. 기존 0.015점/m 결과는 가속 마모 예비 시험으로 보관한다.
+
+`baseline --wear --durability 35`는 지도 제어기에 동일한 물리만 적용한다. `validate`는 마모 모델을 초기 내구도 100·35·0에서 각각 평가한다. 정상 대조군은 고정 초기 마찰계수로 평가한다. [IFMAR 1/10 규정의 타이어 사용 조건](https://www.ifmar.org/wp-content/uploads/2025/04/ifmar_wc_10_ic_track_2024V1.pdf#page=19)
+
+새 타이어로 시작해 지도 제어기로 검증 트랙별 한 번씩 10랩 연속 주행한 진단에서는 1랩 후 내구도가 96.5~98.3, 10랩 후 62.3~80.1이었다. 모든 트랙에서 10랩을 마쳤다. 이는 마모율의 규모를 확인한 진단이며, 본 가이드라인의 1랩 무충돌 완주 평가와는 별개다.
+
+비교할 체크포인트와 설정을 확정한 뒤 `guideline_experiment.py final <결과폴더> <50%모델폴더> <100%모델폴더> --confirm`으로 테스트한다. 모델·설정·코드 해시를 기록하며, `paired.json`에 동일 조건 공통 완주 시간차를 저장한다.
+
+### 이전 차량 주변 이미지 실험
+
+`--residual-mode direct`의 지도 입력은 차량 위치와 방향에 맞춰 서킷 PNG를 잘라낸 16 × 16 점유지도 이미지다. 정책은 이 픽셀과 LiDAR·속도 이력, 회전 속도를 받아 조향각과 목표 속도를 직접 출력한다. 지도 사진에 구간별 조향이나 목표 속도를 붙이는 과정은 없다. 환경은 중심선을 출발 위치 선정, 트랙 난이도 분류, 진행 보상, 완주 판정 및 지표 계산에 사용한다. 이 실험은 정확한 차량 위치와 지도 정합을 가정한다.
+
+이전 실험의 학습 트랙은 Spielberg·Monza·Budapest·Austin, 체크포인트 선택과 튜닝은 Catalunya였다. `race_protocol.py validate <실험폴더>`는 Catalunya에서 서로 다른 출발 위치 10곳을 평가한다. 방향 오차 −8°·−4°·0°·4°·8°와 초기 속도 0·1·2·3·4 m/s는 각각 두 번씩 등장한다. `race_protocol.py compare <실험폴더>`는 같은 방식으로 기존 7개 트랙을 총 70회 평가한다. 모든 정책에 동일한 조건과 시드를 적용한다.
+
+아래 명령은 시범 행동 없이 PPO를 처음부터 학습한다. `validation.json`에 학습 전과 이후 16,384스텝마다 같은 Catalunya 출발 조건 8개의 완주율·충돌 수·평균 진행률을 기록한다. 가장 높은 검증 완주율, 가장 짧은 완주 랩타임, 가장 높은 평균 진행률 순으로 체크포인트를 선택한다.
+
+```powershell
+.\.venv\Scripts\python.exe run_ppo.py train --residual-mode direct --speed-cap 20 --rollout-steps 2048 --steps 131072 --eval-every 16384 --cases 8 --collision 30 --time 0.5 --learning-rate 0.0003 --output runs/photo_pixels_repro
+.\.venv\Scripts\python.exe race_protocol.py validate runs/photo_pixels_repro
+```
+
+## 기존 지도 제어 기준 모델
+
+`runs/map_corner80`은 지도 기반 제어 코드가 기본 조향과 목표 속도를 계산하고 PPO가 소폭 보정하는 기존 모델이다. 아래의 실행 예시와 **350회 무충돌·60초 이내 완주**는 이 모델의 기록이다. [기준 모델 설정](runs/map_corner80/config.json) · [주행 GIF와 평가 기록](runs/map_corner80/evaluation)
 
 ## 저장된 모델 실행
 

@@ -1,0 +1,800 @@
+{
+  "lidar_range_m": 12,
+  "wear": false,
+  "allocated_new_steps": 32768,
+  "cases_per_track": 10,
+  "split": {
+    "straight_high_hairpin_low": [
+      [
+        "Monza",
+        "Shanghai",
+        "Spielberg"
+      ],
+      "Melbourne",
+      "Spa",
+      "Sakhir"
+    ],
+    "straight_high_hairpin_high": [
+      [
+        "Hockenheim",
+        "MexicoCity",
+        "YasMarina"
+      ],
+      "Nuerburgring",
+      "Montreal",
+      "Sochi"
+    ],
+    "straight_low_hairpin_low": [
+      [
+        "IMS",
+        "SaoPaulo",
+        "Sepang"
+      ],
+      "BrandsHatch",
+      "Silverstone",
+      null
+    ],
+    "straight_low_hairpin_high": [
+      [
+        "Austin",
+        "MoscowRaceway",
+        "Zandvoort"
+      ],
+      "Oschersleben",
+      "Budapest",
+      "Catalunya"
+    ]
+  },
+  "checkpoints": {
+    "0": {
+      "selected": {
+        "step": null,
+        "overall": {
+          "cases": 40,
+          "finishes": 40,
+          "within_60s": 40,
+          "collisions": 0,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 46.19399999999938,
+          "mean_progress": 1.0,
+          "paired_finishes": 40,
+          "delta_to_map_s": 0.0,
+          "mean_straight_s": 23.77599999999963
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 54.43999999999774,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 0.0,
+            "mean_straight_s": 30.62399999999871
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 52.50399999999812,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 0.0,
+            "mean_straight_s": 26.735999999999013
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 39.664000000000684,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 0.0,
+            "mean_straight_s": 20.216000000000353
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 38.16800000000098,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 0.0,
+            "mean_straight_s": 17.528000000000443
+          }
+        }
+      },
+      "fixed_end": {
+        "step": null,
+        "overall": {
+          "cases": 40,
+          "finishes": 40,
+          "within_60s": 40,
+          "collisions": 0,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 46.19399999999938,
+          "mean_progress": 1.0,
+          "paired_finishes": 40,
+          "delta_to_map_s": 0.0,
+          "mean_straight_s": 23.77599999999963
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 54.43999999999774,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 0.0,
+            "mean_straight_s": 30.62399999999871
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 52.50399999999812,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 0.0,
+            "mean_straight_s": 26.735999999999013
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 39.664000000000684,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 0.0,
+            "mean_straight_s": 20.216000000000353
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 38.16800000000098,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 0.0,
+            "mean_straight_s": 17.528000000000443
+          }
+        }
+      }
+    },
+    "50_4": {
+      "selected": {
+        "step": 196608,
+        "overall": {
+          "cases": 40,
+          "finishes": 40,
+          "within_60s": 40,
+          "collisions": 0,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 40.33600000000047,
+          "mean_progress": 1.0,
+          "paired_finishes": 40,
+          "delta_to_map_s": -5.857999999998912,
+          "mean_straight_s": 22.02800000000021
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 47.5999999999991,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -6.839999999998639,
+            "mean_straight_s": 28.295999999999502
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 46.919999999999234,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -5.583999999998889,
+            "mean_straight_s": 25.455999999999545
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 35.69600000000147,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -3.9679999999992104,
+            "mean_straight_s": 19.008000000000784
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 31.128000000002068,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -7.039999999998909,
+            "mean_straight_s": 15.352000000000995
+          }
+        }
+      },
+      "fixed_end": {
+        "step": 212992,
+        "overall": {
+          "cases": 40,
+          "finishes": 36,
+          "within_60s": 36,
+          "collisions": 4,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 41.108888888889204,
+          "mean_progress": 0.9585149198450656,
+          "paired_finishes": 36,
+          "delta_to_map_s": -5.9733333333322145,
+          "mean_straight_s": 22.597777777777935
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 47.26399999999917,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -7.175999999998572,
+            "mean_straight_s": 28.071999999999566
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 46.67999999999928,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -5.823999999998842,
+            "mean_straight_s": 25.247999999999568
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 35.5520000000015,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -4.111999999999182,
+            "mean_straight_s": 18.944000000000806
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 6,
+            "within_60s": 6,
+            "collisions": 4,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 30.826666666668682,
+            "mean_progress": 0.8340596793802622,
+            "paired_finishes": 6,
+            "delta_to_map_s": -7.31999999999896,
+            "mean_straight_s": 15.146666666667715
+          }
+        }
+      }
+    },
+    "50_8": {
+      "selected": {
+        "step": 196608,
+        "overall": {
+          "cases": 40,
+          "finishes": 40,
+          "within_60s": 40,
+          "collisions": 0,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 40.7120000000004,
+          "mean_progress": 1.0,
+          "paired_finishes": 40,
+          "delta_to_map_s": -5.481999999998972,
+          "mean_straight_s": 22.366000000000163
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 48.079999999999,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -6.359999999998735,
+            "mean_straight_s": 28.73599999999943
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 47.27199999999917,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -5.231999999998959,
+            "mean_straight_s": 25.767999999999507
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 36.20000000000137,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -3.4639999999993107,
+            "mean_straight_s": 19.352000000000697
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 31.29600000000209,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -6.871999999998883,
+            "mean_straight_s": 15.608000000001024
+          }
+        }
+      },
+      "fixed_end": {
+        "step": 212992,
+        "overall": {
+          "cases": 40,
+          "finishes": 35,
+          "within_60s": 35,
+          "collisions": 5,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 41.76685714285735,
+          "mean_progress": 0.9382799779556048,
+          "paired_finishes": 35,
+          "delta_to_map_s": -5.5497142857132316,
+          "mean_straight_s": 23.033142857142945
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 47.75199999999907,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -6.687999999998669,
+            "mean_straight_s": 28.335999999999494
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 46.96799999999923,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -5.535999999998898,
+            "mean_straight_s": 25.623999999999548
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 35.95200000000142,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -3.7119999999992617,
+            "mean_straight_s": 19.064000000000735
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 5,
+            "within_60s": 5,
+            "collisions": 5,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 31.024000000002047,
+            "mean_progress": 0.7531199118224197,
+            "paired_finishes": 5,
+            "delta_to_map_s": -6.975999999998959,
+            "mean_straight_s": 15.18400000000105
+          }
+        }
+      }
+    },
+    "100_4": {
+      "selected": {
+        "step": 196608,
+        "overall": {
+          "cases": 40,
+          "finishes": 40,
+          "within_60s": 20,
+          "collisions": 0,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 54.20799999999815,
+          "mean_progress": 1.0,
+          "paired_finishes": 40,
+          "delta_to_map_s": 8.013999999998761,
+          "mean_straight_s": 32.733999999998815
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 0,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 65.99999999999685,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 11.559999999999121,
+            "mean_straight_s": 42.24799999999792
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 0,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 63.51199999999593,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 11.00799999999781,
+            "mean_straight_s": 38.78399999999753
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 49.191999999998785,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 9.527999999998105,
+            "mean_straight_s": 28.407999999999205
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 38.12800000000099,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -0.03999999999999204,
+            "mean_straight_s": 21.496000000000603
+          }
+        }
+      },
+      "fixed_end": {
+        "step": 196608,
+        "overall": {
+          "cases": 40,
+          "finishes": 40,
+          "within_60s": 20,
+          "collisions": 0,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 54.20799999999815,
+          "mean_progress": 1.0,
+          "paired_finishes": 40,
+          "delta_to_map_s": 8.013999999998761,
+          "mean_straight_s": 32.733999999998815
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 0,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 65.99999999999685,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 11.559999999999121,
+            "mean_straight_s": 42.24799999999792
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 0,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 63.51199999999593,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 11.00799999999781,
+            "mean_straight_s": 38.78399999999753
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 49.191999999998785,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 9.527999999998105,
+            "mean_straight_s": 28.407999999999205
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 38.12800000000099,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -0.03999999999999204,
+            "mean_straight_s": 21.496000000000603
+          }
+        }
+      }
+    },
+    "100_8": {
+      "selected": {
+        "step": 180224,
+        "overall": {
+          "cases": 40,
+          "finishes": 40,
+          "within_60s": 20,
+          "collisions": 0,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 53.0279999999981,
+          "mean_progress": 1.0,
+          "paired_finishes": 40,
+          "delta_to_map_s": 6.83399999999872,
+          "mean_straight_s": 31.39199999999885
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 0,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 64.44799999999606,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 10.007999999998328,
+            "mean_straight_s": 40.38399999999755
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 0,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 61.79199999999628,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 9.287999999998153,
+            "mean_straight_s": 36.99999999999784
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 48.48799999999893,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 8.823999999998245,
+            "mean_straight_s": 27.47199999999935
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 37.38400000000114,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -0.783999999999844,
+            "mean_straight_s": 20.712000000000653
+          }
+        }
+      },
+      "fixed_end": {
+        "step": 196608,
+        "overall": {
+          "cases": 40,
+          "finishes": 40,
+          "within_60s": 20,
+          "collisions": 0,
+          "stalls": 0,
+          "timeouts": 0,
+          "mean_lap_s": 53.11599999999803,
+          "mean_progress": 1.0,
+          "paired_finishes": 40,
+          "delta_to_map_s": 6.9219999999986515,
+          "mean_straight_s": 30.811999999998832
+        },
+        "track_types": {
+          "straight_high_hairpin_low": {
+            "track": "Melbourne",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 0,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 64.1599999999959,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 9.71999999999818,
+            "mean_straight_s": 39.5759999999975
+          },
+          "straight_high_hairpin_high": {
+            "track": "Nuerburgring",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 0,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 61.711999999996294,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 9.207999999998169,
+            "mean_straight_s": 36.25599999999791
+          },
+          "straight_low_hairpin_low": {
+            "track": "BrandsHatch",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 48.847999999998855,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": 9.183999999998173,
+            "mean_straight_s": 26.999999999999325
+          },
+          "straight_low_hairpin_high": {
+            "track": "Oschersleben",
+            "cases": 10,
+            "finishes": 10,
+            "within_60s": 10,
+            "collisions": 0,
+            "stalls": 0,
+            "timeouts": 0,
+            "mean_lap_s": 37.744000000001066,
+            "mean_progress": 1.0,
+            "paired_finishes": 10,
+            "delta_to_map_s": -0.42399999999991567,
+            "mean_straight_s": 20.4160000000006
+          }
+        }
+      }
+    }
+  }
+}

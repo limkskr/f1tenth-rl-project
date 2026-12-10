@@ -1,0 +1,39 @@
+{
+  "mode": 50,
+  "seed": 19,
+  "pace": 8.0,
+  "steps": 245760,
+  "parent_checkpoint_step": 180224,
+  "interval": 16384,
+  "wear": false,
+  "tracks": [
+    "Monza",
+    "Shanghai",
+    "Spielberg",
+    "Hockenheim",
+    "MexicoCity",
+    "YasMarina",
+    "IMS",
+    "SaoPaulo",
+    "Sepang",
+    "Austin",
+    "MoscowRaceway",
+    "Zandvoort"
+  ],
+  "weights": {
+    "progress": 1.0,
+    "finish": 50.0,
+    "collision": 30.0,
+    "time": 3.0
+  },
+  "speed_cap": 20.0,
+  "visibility_features": true,
+  "stall_penalty": 60.0,
+  "learning_rate": 0.00015,
+  "wear_rate": 0.004,
+  "speed_progress": 3.0,
+  "straight_progress": 12.0,
+  "sensor_frames": 8,
+  "optimizer_reset": true,
+  "resume_from": "runs\\guideline_sprint50"
+}
