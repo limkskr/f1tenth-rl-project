@@ -34,6 +34,7 @@ CASES = 10
 SPEED_CAP = 20.0
 WEAR_RATE = .004
 LEGACY_WEAR_RATE = .015
+CLIFF_WEAR_RATE = .006
 IMAGE_SIZE = 64
 WEIGHTS = dict(progress=1., finish=50., collision=30., time=.5)
 SCENARIOS = ("basic", "yaw", "speed")
@@ -47,17 +48,19 @@ class Phase(IntEnum):
 
 class GuidelineEnv(race.TrackEnv):
     def __init__(self, tracks, mode, seed, pace, phase=Phase.DEVELOPMENT, wear=False, stall_penalty=20.,
-                 time_cost=WEIGHTS["time"], wear_rate=WEAR_RATE, speed_progress=0., straight_progress=0., frames=4):
+                 time_cost=WEIGHTS["time"], wear_rate=WEAR_RATE, speed_progress=0., straight_progress=0., frames=4,
+                 observe_durability=None, laps=1):
         allowed = FINAL if phase == Phase.FINAL else TRAIN + VALID
         if not set(tracks).issubset(allowed) or mode not in MODES:
             raise ValueError("Track or control mode is outside the protocol.")
         self.tracks = tracks
         self.mode = mode
         self.wear = wear
+        self.observe_durability = wear if observe_durability is None else observe_durability
         self.wear_rate = wear_rate
+        self.race_laps = laps
         self.speed_progress = speed_progress
         self.straight_progress = straight_progress
-        self.durability_rng = np.random.default_rng(seed)
         self.images = {}
         super().__init__(seed, tracks, dict(WEIGHTS, time=time_cost), frames=frames, speed_cap=SPEED_CAP,
                          stall_penalty=stall_penalty,
@@ -68,7 +71,7 @@ class GuidelineEnv(race.TrackEnv):
             counts.update(timeouts=0, failure_progress=[])
         self.observation_space = gym.spaces.Dict({
             "map": gym.spaces.Box(0, 255, (1, IMAGE_SIZE, IMAGE_SIZE), np.uint8),
-            "sensors": gym.spaces.Box(0, 1, (frames * race.FRAME_SIZE + int(wear),), np.float32),
+            "sensors": gym.spaces.Box(0, 1, (frames * race.FRAME_SIZE + int(self.observe_durability),), np.float32),
         })
 
     def next_track(self):
@@ -82,8 +85,10 @@ class GuidelineEnv(race.TrackEnv):
 
     def reset(self, *, seed=None, options=None):
         options = options or {}
-        initial = self.durability_rng.choice((100., 35., 0.)) if self.wear and "durability" not in options else 100.
-        self.durability = float(options.get("durability", initial))
+        self.durability = float(options.get("durability", 100.))
+        self.lap_records = []
+        self.lap_started_at = 0.
+        self.lap_start_durability = self.durability
         self.min_clearance = math.inf
         self.corner_entries = []
         self.sector_times = {"straight": 0., "bend": 0., "hairpin": 0.}
@@ -99,9 +104,12 @@ class GuidelineEnv(race.TrackEnv):
                 image = ImageOps.pad(source.convert("L"), (IMAGE_SIZE, IMAGE_SIZE),
                                      method=Image.Resampling.BOX, color=0)
                 self.images[self.track] = np.asarray(image, dtype=np.uint8)[None]
-        if self.wear:
-            sensors = np.append(sensors, np.float32(self.durability / 100))
+        if self.observe_durability:
+            sensors = np.append(sensors, np.float32(self.durability_feature()))
         return {"map": self.images[self.track], "sensors": sensors}
+
+    def durability_feature(self):
+        return self.durability / 100.
 
     def command(self, action):
         steer, throttle = np.clip(action, -1, 1)
@@ -117,8 +125,11 @@ class GuidelineEnv(race.TrackEnv):
         }
         return tuple(map(float, cmd))
 
+    def grip_fraction(self):
+        return .65 + .35 * min(self.durability / 70., 1.)
+
     def update_grip(self):
-        grip = 1. if not self.wear else .65 + .35 * min(self.durability / 70., 1.)
+        grip = self.grip_fraction() if self.wear else 1.
         self.mu = race.PARAMS["mu"] * grip
         self.sim.update_params(dict(race.PARAMS, mu=self.mu))
 
@@ -149,12 +160,21 @@ class GuidelineEnv(race.TrackEnv):
             self.durability = max(0., self.durability - self.wear_rate * distance *
                                   (1. + .5 * min(abs(speed) / SPEED_CAP, 1.)**2 + corner_load))
             self.update_grip()
-            obs["sensors"][-1] = self.durability / 100
+            if self.observe_durability:
+                obs["sensors"][self.frames.maxlen * race.FRAME_SIZE] = self.durability_feature()
+        if not info["collision"] and self.progress >= (len(self.lap_records) + 1) * self.length:
+            self.lap_records.append(dict(lap=len(self.lap_records) + 1,
+                                         seconds=self.simulated_seconds - self.lap_started_at,
+                                         start_durability=self.lap_start_durability,
+                                         end_durability=self.durability, last_applied_mu=applied_mu,
+                                         end_mu=self.mu))
+            self.lap_started_at = self.simulated_seconds
+            self.lap_start_durability = self.durability
         if done or timeout:
             counts = self.exposure[self.track]
             counts["timeouts"] += int(timeout)
             if not info["finished"]:
-                counts["failure_progress"].append(float(np.clip(self.progress / self.length, 0, 1)))
+                counts["failure_progress"].append(float(np.clip(self.progress / self.finish_distance, 0, 1)))
         info.update(applied_mu=applied_mu, commands=self.commands)
         return obs, float(reward), done, timeout, info
 
@@ -191,13 +211,17 @@ class WholeMapAndVisibility(WholeMapFeatures):
 
 def evaluate(policy, tracks, mode, pace, scenario="basic", wear=False, durability=100.,
              phase=Phase.DEVELOPMENT, traces=None, stall_penalty=20., time_cost=WEIGHTS["time"], wear_rate=WEAR_RATE,
-             speed_progress=0., straight_progress=0., frames=4):
+             speed_progress=0., straight_progress=0., frames=4, *, env_factory=GuidelineEnv, laps=1,
+             cases=CASES, observe_durability=None):
+    if laps > 1 and durability != 100.:
+        raise ValueError("Continuous races start with fresh tires.")
     rows = []
     for track in tracks:
-        env = GuidelineEnv((track,), mode, 110, pace, phase, wear, stall_penalty, time_cost, wear_rate,
-                           speed_progress, straight_progress, frames)
-        for case in range(CASES):
-            index = int(np.searchsorted(env.arc_index, env.length * case / CASES, side="right") - 1)
+        env = env_factory((track,), mode, 110, pace, phase, wear, stall_penalty, time_cost, wear_rate,
+                          speed_progress, straight_progress, frames, laps=laps, **(
+                              {} if observe_durability is None else {"observe_durability": observe_durability}))
+        for case in range(cases):
+            index = int(np.searchsorted(env.arc_index, env.length * case / cases, side="right") - 1)
             yaw = math.radians((-8, -4, 0, 4, 8)[case % 5]) if scenario == "yaw" else (-1)**case * .025
             speed = case % 5 if scenario == "speed" else 0.
             obs, _ = env.reset(seed=110 + case, options=dict(index=index, yaw_offset=yaw,
@@ -215,14 +239,20 @@ def evaluate(policy, tracks, mode, pace, scenario="basic", wear=False, durabilit
                       else "stalled" if info["stalled"] else "timeout")
             end = env.pose_row()
             rows.append(dict(track=track, case=case, result=result, seconds=env.simulated_seconds,
-                             progress=env.progress / env.length, start_index=index, yaw_rad=yaw,
+                             progress=env.progress / env.finish_distance, start_index=index, yaw_rad=yaw,
                              initial_speed_mps=speed, seed=110+case, min_clearance_m=env.min_clearance,
                              corner_entries=env.corner_entries, reward=total_reward,
                              peak_speed_mps=env.peak_speed, sector_times_s=env.sector_times,
                              sector_progress_m=env.sector_progress,
                              collision_xy=list(map(float, end[1:3])) if info["collision"] else None,
                              initial_durability=durability, final_durability=env.durability, final_mu=env.mu,
+                             requested_laps=laps, completed_laps=len(env.lap_records), lap_records=env.lap_records,
+                             pit_stops=getattr(env, "pit_stops", []),
                              wear_rate_per_m=wear_rate if wear else 0.))
+            if getattr(env, "coordinate", False):
+                rows[-1]["pit_attempts"] = env.pit_attempts
+                rows[-1]["pit_site_check"] = env.site_check
+                rows[-1]["pit_mix"] = env.pit_mix
             if traces is not None:
                 race.write_json(traces / f"{track}_{case}.json", commands)
         env.close()
@@ -247,11 +277,16 @@ def improves(rows, best):
 
 def summary(rows):
     laps = [r["seconds"] for r in rows if r["result"] == "finish"]
-    return dict(cases=len(rows), finishes=len(laps), within_60s=sum(t <= 60. + 1e-8 for t in laps),
+    race_laps = rows[0].get("requested_laps", 1)
+    completed = [lap for row in rows for lap in row.get("lap_records", [])]
+    return dict(cases=len(rows), finishes=len(laps), within_60s=sum(t <= 60. + 1e-8 for t in laps) if race_laps == 1 else None,
                 collisions=sum(r["result"] == "collision" for r in rows),
                 stalls=sum(r["result"] == "stalled" for r in rows),
                 timeouts=sum(r["result"] == "timeout" for r in rows),
-                mean_lap_s=float(np.mean(laps)) if laps else None,
+                mean_lap_s=float(np.mean(laps)) if laps and race_laps == 1 else None,
+                mean_race_s=float(np.mean(laps)) if laps else None,
+                race_laps=race_laps, observed_completed_laps=len(completed),
+                mean_completed_lap_s=float(np.mean([lap["seconds"] for lap in completed])) if completed else None,
                 mean_progress=float(np.mean([np.clip(r["progress"], 0, 1) for r in rows])))
 
 
@@ -270,24 +305,41 @@ def save_results(output, rows):
     print(report["overall"], flush=True)
 
 
-def rebuild_sensor_history(parent, env, seed, learning_rate):
-    """Copy the policy with zero weights on older frames and a fresh optimizer."""
+def rebuild_sensor_history(parent, env, seed, learning_rate, *, gamma=None, gae_lambda=None):
+    """Transfer a policy while initializing new observations and controls."""
     old_size = parent.observation_space["sensors"].shape[0]
     new_size = env.observation_space["sensors"].shape[0]
-    if new_size < old_size:
-        raise ValueError("The new history cannot discard trained sensor frames.")
+    old_frames, old_wear_input = divmod(old_size, race.FRAME_SIZE)
+    new_frames, new_wear_input = divmod(new_size, race.FRAME_SIZE)
+    if new_frames < old_frames or new_wear_input < old_wear_input:
+        raise ValueError("A transfer cannot discard trained sensor inputs.")
+    old_actions = parent.action_space.shape[0]
+    new_actions = env.action_space.shape[0]
+    if old_actions != new_actions and (old_actions, new_actions) != (2, 3):
+        raise ValueError("Only the optional pit action can be added.")
     extractor = (WholeMapAndVisibility if "features_extractor.radii" in parent.policy.state_dict()
                  else WholeMapFeatures)
     kwargs = dict(parent.policy_kwargs, features_extractor_class=extractor)
+    settings = {name: getattr(parent, name) for name in (
+        "n_steps", "batch_size", "n_epochs", "gamma", "gae_lambda", "clip_range",
+        "clip_range_vf", "normalize_advantage", "ent_coef", "vf_coef", "max_grad_norm",
+        "use_sde", "sde_sample_freq", "target_kl")}
+    if gamma is not None:
+        settings["gamma"] = gamma
+    if gae_lambda is not None:
+        settings["gae_lambda"] = gae_lambda
     model = race.PPO(parent.policy_class, env, seed=seed, device="cpu", learning_rate=learning_rate,
-                     policy_kwargs=kwargs, **{name: getattr(parent, name) for name in (
-                         "n_steps", "batch_size", "n_epochs", "gamma", "gae_lambda", "clip_range",
-                         "clip_range_vf", "normalize_advantage", "ent_coef", "vf_coef", "max_grad_norm",
-                         "use_sde", "sde_sample_freq", "target_kl")})
+                     policy_kwargs=kwargs, **settings)
     weights = parent.policy.state_dict()
     for key, value in model.policy.state_dict().items():
         if key.endswith("sensors.0.weight") and old_size != new_size:
-            weights[key] = nn.functional.pad(weights[key], (new_size - old_size, 0))
+            weights[key] = nn.functional.pad(weights[key], (
+                (new_frames - old_frames) * race.FRAME_SIZE, new_wear_input - old_wear_input))
+        if new_actions != old_actions and key in ("action_net.weight", "action_net.bias", "log_std"):
+            weights[key] = torch.cat((weights[key], value[old_actions:]))
+    if new_actions != old_actions:
+        weights["action_net.weight"][-1].zero_()
+        weights["action_net.bias"][-1] = -.6
     model.policy.load_state_dict(weights)
     model.num_timesteps = parent.num_timesteps
     return model
@@ -297,19 +349,20 @@ def train(args):
     previous = (json.loads((args.resume_from / "config.json").read_text(encoding="utf-8"))
                 if args.resume_from else {})
     frames = args.sensor_frames if args.sensor_frames is not None else previous.get("sensor_frames", 4)
+    laps = args.laps if args.laps is not None else previous.get("laps", 1)
     env = GuidelineEnv(TRAIN, args.mode, args.seed, args.pace, wear=args.wear,
                        stall_penalty=args.stall_penalty, time_cost=args.time_cost, wear_rate=args.wear_rate,
-                       speed_progress=args.speed_progress, straight_progress=args.straight_progress, frames=frames)
+                       speed_progress=args.speed_progress, straight_progress=args.straight_progress, frames=frames, laps=laps)
     parent_steps = 0
     parent_budget = 0
     if args.resume_from:
-        expected = dict(mode=args.mode, seed=args.seed, pace=args.pace, wear=args.wear,
+        expected = dict(mode=args.mode, seed=args.seed, pace=args.pace,
                         visibility_features=args.visibility_features)
-        if any(previous.get(k, False) != v for k, v in expected.items()):
-            raise ValueError("Continuation must retain the parent's policy, seed, controller and physics.")
+        if any(previous.get(k, False) != v for k, v in expected.items()) or (previous["wear"] and not args.wear):
+            raise ValueError("Continuation must retain the policy, seed and controller, and cannot remove durability input.")
         parent_budget = previous["steps"]
         overrides = dict(seed=args.seed, learning_rate=args.learning_rate)
-        if args.sensor_frames is not None:
+        if args.sensor_frames is not None or args.wear != previous["wear"]:
             parent = race.PPO.load(args.resume_from / "best.zip", device="cpu", **overrides)
             model = rebuild_sensor_history(parent, env, args.seed, args.learning_rate)
         else:
@@ -321,8 +374,8 @@ def train(args):
                   wear=args.wear, tracks=TRAIN, weights=env.weights, speed_cap=SPEED_CAP,
                   visibility_features=args.visibility_features, stall_penalty=args.stall_penalty,
                   learning_rate=args.learning_rate, wear_rate=args.wear_rate, speed_progress=args.speed_progress,
-                  straight_progress=args.straight_progress, sensor_frames=frames,
-                  optimizer_reset=bool(args.resume_from and args.sensor_frames is not None),
+                  straight_progress=args.straight_progress, sensor_frames=frames, laps=laps, validation_cases=args.cases,
+                  optimizer_reset=bool(args.resume_from and (args.sensor_frames is not None or args.wear != previous["wear"])),
                   resume_from=str(args.resume_from) if args.resume_from else None)
     race.write_json(args.output / "config.json", config)
     extractor = WholeMapAndVisibility if args.visibility_features else WholeMapFeatures
@@ -340,7 +393,8 @@ def train(args):
         try:
             rows = evaluate(model, VALID, args.mode, args.pace, wear=args.wear,
                             stall_penalty=args.stall_penalty, time_cost=args.time_cost, wear_rate=args.wear_rate,
-                            speed_progress=args.speed_progress, straight_progress=args.straight_progress, frames=frames)
+                            speed_progress=args.speed_progress, straight_progress=args.straight_progress, frames=frames,
+                            laps=laps, cases=args.cases)
         finally:
             if env.track is not None:
                 env.activate_map()
@@ -398,6 +452,7 @@ def final_test(args):
                      c.get("stall_penalty", 20.), c.get("learning_rate", 3e-4), c.get("speed_progress", 0.),
                      c.get("straight_progress", 0.),
                      c.get("sensor_frames", 4),
+                     c.get("laps", 1),
                      c.get("wear_rate", LEGACY_WEAR_RATE) if c["wear"] else 0.)
                     for c in configs}) != 1
             or len({json.dumps(c["weights"], sort_keys=True) for c in configs}) != 1
@@ -411,7 +466,7 @@ def final_test(args):
             validation_counts.append(report["overall"]["finishes"])
         minimum = min(validation_counts)
         raise ValueError(f"Final test opens the reserved tracks. Confirm frozen models with --confirm. Lowest validation: {minimum}/40.")
-    manifest = dict(models=entries, cases=CASES, tracks=FINAL,
+    manifest = dict(models=entries, cases=CASES, laps=configs[0].get("laps", 1), tracks=FINAL,
                     code={name: digest(race.HERE / name) for name in ("guideline_experiment.py", "run_ppo.py")})
     folder.mkdir(parents=True, exist_ok=True)
     lock = folder / "manifest.json"
@@ -423,17 +478,18 @@ def final_test(args):
             json.dump(manifest, file, indent=2)
     for model_path in [None, *models]:
         model, config = read_model(model_path) if model_path else (None, dict(configs[0], mode=0))
-        for scenario, durability in itertools.product(SCENARIOS, (100., 35., 0.) if config["wear"] else (100.,)):
-            out = folder / f"{config['mode']}_{config['seed']}_{scenario}_d{durability:g}"
+        for scenario in SCENARIOS:
+            out = folder / f"{config['mode']}_{config['seed']}_{scenario}_d100"
             if (out / "metrics.json").exists():
                 continue
             traces = out / "commands"
             traces.mkdir(parents=True, exist_ok=True)
             save_results(out, evaluate(model, FINAL, config["mode"], config["pace"], scenario, config["wear"],
-                                       durability, Phase.FINAL, traces, config.get("stall_penalty", 20.),
+                                       100., Phase.FINAL, traces, config.get("stall_penalty", 20.),
                                        config["weights"]["time"], config.get("wear_rate", LEGACY_WEAR_RATE),
                                        config.get("speed_progress", 0.), config.get("straight_progress", 0.),
-                                       config.get("sensor_frames", 4)))
+                                       config.get("sensor_frames", 4), laps=config.get("laps", 1),
+                                       observe_durability=bool(model is not None and config["wear"])))
     report_comparison(folder)
 
 
@@ -447,6 +503,7 @@ def main():
     baseline.add_argument("--wear", action="store_true")
     baseline.add_argument("--wear-rate", type=float, default=WEAR_RATE)
     baseline.add_argument("--durability", type=float, choices=(100., 35., 0.), default=100.)
+    baseline.add_argument("--laps", type=int, default=1)
     training = sub.add_parser("train")
     training.add_argument("output", type=Path)
     training.add_argument("--mode", type=int, choices=(50, 100), required=True)
@@ -456,6 +513,7 @@ def main():
     training.add_argument("--interval", type=int, default=16384)
     training.add_argument("--wear", action="store_true")
     training.add_argument("--wear-rate", type=float, default=WEAR_RATE)
+    training.add_argument("--laps", type=int)
     training.add_argument("--visibility-features", action="store_true")
     training.add_argument("--resume-from", type=Path)
     training.add_argument("--stall-penalty", type=float, default=20.)
@@ -472,27 +530,36 @@ def main():
     validate.add_argument("output", type=Path)
     validate.add_argument("--scenario", choices=SCENARIOS, nargs="+", default=SCENARIOS)
     validate.add_argument("--traces", action="store_true")
+    validate.add_argument("--laps", type=int)
+    validate.add_argument("--wear-physics", action=argparse.BooleanOptionalAction, default=None,
+                          help="Override test physics while retaining the checkpoint's observation space")
+    for command in (baseline, training, validate):
+        command.add_argument("--cases", type=int, default=CASES)
     final = sub.add_parser("final")
     final.add_argument("output", type=Path)
     final.add_argument("models", nargs="+", type=Path)
     final.add_argument("--confirm", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(1)
+    if args.stage != "final" and (args.cases < 1 or (args.laps is not None and args.laps < 1)):
+        parser.error("cases and laps must be positive")
     if args.stage in ("train", "baseline") and (not math.isfinite(args.wear_rate) or args.wear_rate < 0):
         parser.error("wear rate must be finite and nonnegative")
     if args.stage == "baseline":
         if args.durability < 100 and not args.wear:
             parser.error("--durability below 100 requires --wear")
+        if args.laps > 1 and args.durability != 100:
+            parser.error("Continuous races start on fresh tires.")
         best, selected = None, None
         for pace in args.pace:
             rows = evaluate(None, VALID, 0, pace, args.scenario, args.wear, args.durability,
-                            wear_rate=args.wear_rate)
+                            wear_rate=args.wear_rate, laps=args.laps, cases=args.cases)
             save_results(args.output / f"pace_{pace:g}", rows)
             if improves(rows, best):
                 best, selected = rows, pace
         race.write_json(args.output / "selected.json", dict(pace=selected, scenario=args.scenario,
                                                              wear=args.wear, durability=args.durability,
-                                                             wear_rate=args.wear_rate))
+                                                             wear_rate=args.wear_rate, laps=args.laps, cases=args.cases))
     elif args.stage == "train":
         if args.interval <= 0 or args.interval % 2048 or args.steps < args.interval or args.steps % args.interval:
             parser.error("steps and interval must align with 2048-step rollouts and full validations")
@@ -509,19 +576,22 @@ def main():
         train(args)
     elif args.stage == "validate":
         model, config = read_model(args.model)
-        for scenario, durability in itertools.product(args.scenario, (100., 35., 0.) if config["wear"] else (100.,)):
-            out = args.output / f"{config['mode']}_{config['seed']}_{scenario}_d{durability:g}"
+        wear = config["wear"] if args.wear_physics is None else args.wear_physics
+        laps = args.laps if args.laps is not None else config.get("laps", 1)
+        for scenario in args.scenario:
+            out = args.output / f"{config['mode']}_{config['seed']}_{scenario}_d100"
             traces = out / "commands" if args.traces else None
             if traces is not None:
                 traces.mkdir(parents=True, exist_ok=True)
             save_results(out, evaluate(model, VALID, config["mode"], config["pace"], scenario,
-                                       config["wear"], durability, traces=traces,
+                                       wear, traces=traces,
                                        stall_penalty=config.get("stall_penalty", 20.),
                                        time_cost=config["weights"]["time"],
-                                       wear_rate=config.get("wear_rate", LEGACY_WEAR_RATE),
+                                       wear_rate=config.get("wear_rate", LEGACY_WEAR_RATE if config["wear"] else WEAR_RATE),
                                        speed_progress=config.get("speed_progress", 0.),
                                        straight_progress=config.get("straight_progress", 0.),
-                                       frames=config.get("sensor_frames", 4)))
+                                       frames=config.get("sensor_frames", 4), laps=laps, cases=args.cases,
+                                       observe_durability=config["wear"]))
     else:
         final_test(args)
 

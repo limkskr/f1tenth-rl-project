@@ -1,0 +1,22 @@
+{
+  "driver_checkpoints": {
+    "50": "runs/ppo_pit_generalization/driver50",
+    "100": "runs/ppo_pit_generalization/driver100"
+  },
+  "motion_parent": "runs/ppo_pit_motion/motion50",
+  "motion_finetune_steps": 16384,
+  "advanced_handoff_distance_m": 12,
+  "handoff_timeout_s": 5,
+  "motion_exit_distance_m": 6,
+  "pit_hold_s": 2,
+  "initial_durability": 100,
+  "wear_rate": 0.006,
+  "validation_episodes_per_track": 10,
+  "race_laps": [
+    10,
+    20
+  ],
+  "no_pit_training_reference": "runs/ppo_pit_generalization/selected_strategy{mode}/collection",
+  "comparison_reference": "runs/ppo_pit_generalization/validation",
+  "final_tracks_opened": false
+}

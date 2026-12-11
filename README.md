@@ -1,6 +1,20 @@
 # F1TENTH 자율주행 강화학습
 
+최신 실험 설계, 코드 변경과 검증 결과는 [실험 기록](EXPERIMENT_LOG.md)에 정리한다.
+
 현재 연구 질문은 **사전 점유지도와 차량 위치가 주어질 때, 지도와 센서를 관측한 PPO가 학습·튜닝에 사용하지 않은 형상의 트랙에서 직접 조향과 속도를 결정해 얼마나 잘 완주하는가**이다. 모든 실험의 차량 성능 상한은 **20 m/s**다.
+
+## 타이어 마모와 피트 비교
+
+최신 마모 실험은 내구도 100%의 새 타이어에서 시작한다. 기본 마모율은 0.006점/m이고, 내구도가 50% 아래로 내려가면 접지력이 더 빠르게 떨어진다. 지도제어기는 랩 종료 시 내구도가 60% 이하이면 교체를 요청한다. 피트 서비스는 완전히 정지한 뒤 2초 동안 진행한다.
+
+50% PPO는 일반 주행과 피트 동작에서 모두 지도제어기와 PPO의 조향각과 목표 속도를 절반씩 섞는다. 검증 트랙 4개에서 각각 10회 평가한 결과, 피트 동작을 PPO가 전담했을 때 대비 10랩 완주는 30/40에서 38/40으로, 20랩 완주는 22/40에서 33/40으로 늘었다. [피트 혼합 비교 결과](runs/ppo_pit_mix/validation/comparison.json) · [피트 유무 비교 결과](runs/wear_pit_ablation/pit_ablation.json)
+
+포함된 체크포인트로 50% PPO의 검증 트랙 한 곳을 실행할 수 있다. `--keep-timing`은 혼합 비율을 비교할 때 기존 교체 시점 모델을 그대로 사용한다.
+
+```powershell
+python pit_motion_ppo.py validate runs/ppo_pit_generalization/driver50 runs/ppo_pit_coordinated/motion50 runs/ppo_pit_coordinated/strategy50/lap_strategy.json runs/pit_mix_repro --track Melbourne --laps 20 --cases 10 --coordinate --site-check swept --pit-mix 50 --keep-timing
+```
 
 ## 지도 관측형 직접 제어 실험
 

@@ -74,6 +74,7 @@ def prepare_assets(track):
 
 class TrackEnv(gym.Env):
     scanners = {}
+    race_laps = 1
     action_space = gym.spaces.Box(-1, 1, shape=(2,), dtype=np.float32)
 
     def __init__(self, seed, tracks, weights, frames=1, speed_cap=20.0, stall_penalty=0.0,
@@ -131,12 +132,15 @@ class TrackEnv(gym.Env):
         self.lens = np.linalg.norm(self.vec, axis=1)
         self.arc_index = np.r_[0.0, np.cumsum(self.lens)]
         self.length = float(self.arc_index[-1])
-        self.max_steps = math.ceil(2 * self.length / (DT * CONTROL_REPEAT))
         gap = max(1, round(1 / self.lens.mean()))
         behind = points - np.roll(points, gap, axis=0)
         ahead = np.roll(points, -gap, axis=0) - points
         cross = behind[:, 0] * ahead[:, 1] - behind[:, 1] * ahead[:, 0]
         self.curvature = np.abs(np.arctan2(cross, (behind * ahead).sum(axis=1))) / (gap * self.lens.mean())
+
+    @property
+    def finish_distance(self):
+        return self.race_laps * self.length
 
     def activate_map(self):
         from f110_gym.envs.base_classes import RaceCar
@@ -166,7 +170,7 @@ class TrackEnv(gym.Env):
         i = int(np.searchsorted(self.arc_index, arc, side="right") - 1)
         return i, (arc - self.arc_index[i]) / self.lens[i]
 
-    def map_control(self, steer, throttle):
+    def map_control(self, steer, throttle, *, record=True):
         speed = max(0.0, float(self.raw["linear_vels_x"][0]))
         i, frac = self.ahead_segment(0.45 + 0.19 * speed)
         xy = np.array([self.raw["poses_x"][0], self.raw["poses_y"][0]])
@@ -183,8 +187,9 @@ class TrackEnv(gym.Env):
             steer_delta, speed_factor = 0.0, 1.0
         else:
             steer_delta, speed_factor = 0.002 * steer, 0.99 + 0.01 * throttle
-        self.steer_delta_sum += abs(float(steer_delta))
-        self.speed_factor_sum += float(speed_factor)
+        if record:
+            self.steer_delta_sum += abs(float(steer_delta))
+            self.speed_factor_sum += float(speed_factor)
         steering = np.clip(pursuit + 0.035 * yaw_error + steer_delta, PARAMS["s_min"], PARAMS["s_max"])
         i, _ = self.ahead_segment(0.10 * speed)
         cruise = 13.0
@@ -260,6 +265,7 @@ class TrackEnv(gym.Env):
         if track != self.track:
             self.load_geometry(track)
             self.track = track
+        self.max_steps = math.ceil(2 * self.finish_distance / (DT * CONTROL_REPEAT))
         self.activate_map()
         if "index" in options:
             i = options["index"]
@@ -356,7 +362,7 @@ class TrackEnv(gym.Env):
         self.progress += delta
         self.steps += 1
         self.history.append(self.progress)
-        finished = self.progress >= self.length and not collision
+        finished = self.progress >= self.finish_distance and not collision
         stalled = (self.stall_penalty > 0 and self.steps >= GRACE + WINDOW
                    and self.progress - self.history[0] < 0.5 and not (finished or collision))
         terminal = bool(finished or collision or stalled)

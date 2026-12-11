@@ -1,0 +1,414 @@
+{
+  "50_10": {
+    "cases": 40,
+    "finishes": 28,
+    "within_60s": null,
+    "collisions": 12,
+    "stalls": 0,
+    "timeouts": 0,
+    "mean_lap_s": null,
+    "mean_race_s": 374.35142857123367,
+    "race_laps": 10,
+    "observed_completed_laps": 382,
+    "mean_completed_lap_s": 39.98219895285845,
+    "mean_progress": 0.9703093290869831,
+    "pit_stops": 8,
+    "completed_restarts": 8,
+    "safe_handoffs": 8,
+    "failed_handoffs": 0,
+    "min_durability": 44.46812957113638,
+    "restart_failures": {
+      "window_s": 5.0,
+      "collisions_after_service": 0,
+      "stalls_after_service": 0,
+      "collisions_during_restart": 0,
+      "stalls_during_restart": 0
+    },
+    "worst_track_finish_rate": 0.0,
+    "tracks": {
+      "Melbourne": {
+        "track_type": "straight_high_hairpin_low",
+        "cases": 10,
+        "finishes": 8,
+        "within_60s": null,
+        "collisions": 2,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 480.00999999971026,
+        "race_laps": 10,
+        "observed_completed_laps": 96,
+        "mean_completed_lap_s": 47.94083333330499,
+        "mean_progress": 0.9701546570246891
+      },
+      "Nuerburgring": {
+        "track_type": "straight_high_hairpin_high",
+        "cases": 10,
+        "finishes": 0,
+        "within_60s": null,
+        "collisions": 10,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": null,
+        "race_laps": 10,
+        "observed_completed_laps": 86,
+        "mean_completed_lap_s": 46.85023255811379,
+        "mean_progress": 0.9110826593232435
+      },
+      "BrandsHatch": {
+        "track_type": "straight_low_hairpin_low",
+        "cases": 10,
+        "finishes": 10,
+        "within_60s": null,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 356.52799999982074,
+        "race_laps": 10,
+        "observed_completed_laps": 100,
+        "mean_completed_lap_s": 35.65279999998208,
+        "mean_progress": 1.0
+      },
+      "Oschersleben": {
+        "track_type": "straight_low_hairpin_high",
+        "cases": 10,
+        "finishes": 10,
+        "within_60s": null,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 307.6479999998652,
+        "race_laps": 10,
+        "observed_completed_laps": 100,
+        "mean_completed_lap_s": 30.764799999986522,
+        "mean_progress": 1.0
+      }
+    },
+    "pit_attempts": 8,
+    "requested_without_attempt": 15,
+    "paired_comparisons": {
+      "uncoupled_ppo": {
+        "finishes": 25,
+        "common_finishes": 22,
+        "mean_delta_s": -0.007272727272720658
+      }
+    }
+  },
+  "100_10": {
+    "cases": 40,
+    "finishes": 39,
+    "within_60s": null,
+    "collisions": 1,
+    "stalls": 0,
+    "timeouts": 0,
+    "mean_lap_s": null,
+    "mean_race_s": 531.8112820509441,
+    "race_laps": 10,
+    "observed_completed_laps": 398,
+    "mean_completed_lap_s": 52.855477386901256,
+    "mean_progress": 0.995870915635308,
+    "pit_stops": 17,
+    "completed_restarts": 17,
+    "safe_handoffs": 17,
+    "failed_handoffs": 0,
+    "min_durability": 59.75623256609528,
+    "restart_failures": {
+      "window_s": 5.0,
+      "collisions_after_service": 0,
+      "stalls_after_service": 0,
+      "collisions_during_restart": 0,
+      "stalls_during_restart": 0
+    },
+    "worst_track_finish_rate": 0.9,
+    "tracks": {
+      "Melbourne": {
+        "track_type": "straight_high_hairpin_low",
+        "cases": 10,
+        "finishes": 10,
+        "within_60s": null,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 643.5359999995615,
+        "race_laps": 10,
+        "observed_completed_laps": 100,
+        "mean_completed_lap_s": 64.35359999995615,
+        "mean_progress": 1.0
+      },
+      "Nuerburgring": {
+        "track_type": "straight_high_hairpin_high",
+        "cases": 10,
+        "finishes": 10,
+        "within_60s": null,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 617.0799999995854,
+        "race_laps": 10,
+        "observed_completed_laps": 100,
+        "mean_completed_lap_s": 61.70799999995854,
+        "mean_progress": 1.0
+      },
+      "BrandsHatch": {
+        "track_type": "straight_low_hairpin_low",
+        "cases": 10,
+        "finishes": 10,
+        "within_60s": null,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 480.6639999997078,
+        "race_laps": 10,
+        "observed_completed_laps": 100,
+        "mean_completed_lap_s": 48.066399999970784,
+        "mean_progress": 1.0
+      },
+      "Oschersleben": {
+        "track_type": "straight_low_hairpin_high",
+        "cases": 10,
+        "finishes": 9,
+        "within_60s": null,
+        "collisions": 1,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 369.7599999998087,
+        "race_laps": 10,
+        "observed_completed_laps": 98,
+        "mean_completed_lap_s": 36.97632653059342,
+        "mean_progress": 0.9834836625412319
+      }
+    },
+    "pit_attempts": 17,
+    "requested_without_attempt": 0,
+    "paired_comparisons": {
+      "uncoupled_ppo": {
+        "finishes": 37,
+        "common_finishes": 37,
+        "mean_delta_s": -0.24864864864852082
+      }
+    }
+  },
+  "50_20": {
+    "cases": 40,
+    "finishes": 6,
+    "within_60s": null,
+    "collisions": 34,
+    "stalls": 0,
+    "timeouts": 0,
+    "mean_lap_s": null,
+    "mean_race_s": 960.4666666659423,
+    "race_laps": 20,
+    "observed_completed_laps": 545,
+    "mean_completed_lap_s": 39.758972477038746,
+    "mean_progress": 0.701540725546684,
+    "pit_stops": 13,
+    "completed_restarts": 13,
+    "safe_handoffs": 13,
+    "failed_handoffs": 0,
+    "min_durability": 17.252925045499786,
+    "restart_failures": {
+      "window_s": 5.0,
+      "collisions_after_service": 0,
+      "stalls_after_service": 0,
+      "collisions_during_restart": 0,
+      "stalls_during_restart": 0
+    },
+    "worst_track_finish_rate": 0.0,
+    "tracks": {
+      "Melbourne": {
+        "track_type": "straight_high_hairpin_low",
+        "cases": 10,
+        "finishes": 6,
+        "within_60s": null,
+        "collisions": 4,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 960.4666666659423,
+        "race_laps": 20,
+        "observed_completed_laps": 152,
+        "mean_completed_lap_s": 47.94105263154505,
+        "mean_progress": 0.7711660992013394
+      },
+      "Nuerburgring": {
+        "track_type": "straight_high_hairpin_high",
+        "cases": 10,
+        "finishes": 0,
+        "within_60s": null,
+        "collisions": 10,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": null,
+        "race_laps": 20,
+        "observed_completed_laps": 86,
+        "mean_completed_lap_s": 46.85023255811379,
+        "mean_progress": 0.45554132966162175
+      },
+      "BrandsHatch": {
+        "track_type": "straight_low_hairpin_low",
+        "cases": 10,
+        "finishes": 0,
+        "within_60s": null,
+        "collisions": 10,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": null,
+        "race_laps": 20,
+        "observed_completed_laps": 170,
+        "mean_completed_lap_s": 36.08423529409336,
+        "mean_progress": 0.8676509030612486
+      },
+      "Oschersleben": {
+        "track_type": "straight_low_hairpin_high",
+        "cases": 10,
+        "finishes": 0,
+        "within_60s": null,
+        "collisions": 10,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": null,
+        "race_laps": 20,
+        "observed_completed_laps": 137,
+        "mean_completed_lap_s": 30.78948905107747,
+        "mean_progress": 0.7118045702625266
+      }
+    },
+    "pit_attempts": 13,
+    "requested_without_attempt": 34,
+    "paired_comparisons": {
+      "rule_restart": {
+        "finishes": 35,
+        "common_finishes": 6,
+        "mean_delta_s": -9.65333333332425
+      },
+      "map_controller": {
+        "finishes": 31,
+        "common_finishes": 5,
+        "mean_delta_s": -118.91199999989185
+      },
+      "uncoupled_ppo": {
+        "finishes": 7,
+        "common_finishes": 1,
+        "mean_delta_s": 2.8799999999991996
+      }
+    }
+  },
+  "100_20": {
+    "cases": 40,
+    "finishes": 32,
+    "within_60s": null,
+    "collisions": 8,
+    "stalls": 0,
+    "timeouts": 0,
+    "mean_lap_s": null,
+    "mean_race_s": 1136.3049999991144,
+    "race_laps": 20,
+    "observed_completed_laps": 752,
+    "mean_completed_lap_s": 53.87074468080992,
+    "mean_progress": 0.9458257032270996,
+    "pit_stops": 54,
+    "completed_restarts": 54,
+    "safe_handoffs": 54,
+    "failed_handoffs": 0,
+    "min_durability": 57.128720525388324,
+    "restart_failures": {
+      "window_s": 5.0,
+      "collisions_after_service": 0,
+      "stalls_after_service": 0,
+      "collisions_during_restart": 0,
+      "stalls_during_restart": 0
+    },
+    "worst_track_finish_rate": 0.2,
+    "tracks": {
+      "Melbourne": {
+        "track_type": "straight_high_hairpin_low",
+        "cases": 10,
+        "finishes": 10,
+        "within_60s": null,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 1287.351999998978,
+        "race_laps": 20,
+        "observed_completed_laps": 200,
+        "mean_completed_lap_s": 64.3675999999489,
+        "mean_progress": 1.0
+      },
+      "Nuerburgring": {
+        "track_type": "straight_high_hairpin_high",
+        "cases": 10,
+        "finishes": 10,
+        "within_60s": null,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 1235.1039999990255,
+        "race_laps": 20,
+        "observed_completed_laps": 200,
+        "mean_completed_lap_s": 61.75519999995127,
+        "mean_progress": 1.0
+      },
+      "BrandsHatch": {
+        "track_type": "straight_low_hairpin_low",
+        "cases": 10,
+        "finishes": 10,
+        "within_60s": null,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 965.0959999992692,
+        "race_laps": 20,
+        "observed_completed_laps": 200,
+        "mean_completed_lap_s": 48.25479999996346,
+        "mean_progress": 1.0
+      },
+      "Oschersleben": {
+        "track_type": "straight_low_hairpin_high",
+        "cases": 10,
+        "finishes": 2,
+        "within_60s": null,
+        "collisions": 8,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": null,
+        "mean_race_s": 743.119999999471,
+        "race_laps": 20,
+        "observed_completed_laps": 152,
+        "mean_completed_lap_s": 37.074210526291665,
+        "mean_progress": 0.7833028129083978
+      }
+    },
+    "pit_attempts": 54,
+    "requested_without_attempt": 4,
+    "paired_comparisons": {
+      "rule_restart": {
+        "finishes": 30,
+        "common_finishes": 30,
+        "mean_delta_s": 109.57599999990022
+      },
+      "map_controller": {
+        "finishes": 31,
+        "common_finishes": 23,
+        "mean_delta_s": 177.88869565201165
+      },
+      "uncoupled_ppo": {
+        "finishes": 27,
+        "common_finishes": 23,
+        "mean_delta_s": -0.7652173913038891
+      }
+    }
+  }
+}

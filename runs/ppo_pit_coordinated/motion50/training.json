@@ -1,0 +1,28 @@
+{
+  "mode": 50,
+  "robust": true,
+  "demonstrations": 0,
+  "demonstration_steps": 0,
+  "ppo_steps": 32768,
+  "handoff_driver": "runs\\ppo_pit_generalization\\driver50",
+  "training_tracks": [
+    "Monza",
+    "Shanghai",
+    "Spielberg",
+    "Hockenheim",
+    "MexicoCity",
+    "YasMarina",
+    "IMS",
+    "SaoPaulo",
+    "Sepang",
+    "Austin",
+    "MoscowRaceway",
+    "Zandvoort"
+  ],
+  "starts": 480,
+  "services": 393,
+  "exits": 331,
+  "collisions": 119,
+  "safe_handoffs": 328,
+  "handoff_failures": 3
+}
