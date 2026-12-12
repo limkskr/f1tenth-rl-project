@@ -1,0 +1,69 @@
+{
+  "dry_block": 31,
+  "steps_per_model": 524288,
+  "blocks": 16,
+  "seed": 1827,
+  "wear_rate": 0.006,
+  "start_durability": 100.0,
+  "cliff_below": 50.0,
+  "pit_service_seconds": 2.0,
+  "classical_threshold": 60.0,
+  "laps": [
+    10,
+    20
+  ],
+  "cases_per_track": 10,
+  "sensor_frames": 4,
+  "speed_cap": 20.0,
+  "training_tracks": [
+    "Monza",
+    "Shanghai",
+    "Spielberg",
+    "Hockenheim",
+    "MexicoCity",
+    "YasMarina",
+    "IMS",
+    "SaoPaulo",
+    "Sepang",
+    "Austin",
+    "MoscowRaceway",
+    "Zandvoort"
+  ],
+  "validation_tracks": [
+    "Melbourne",
+    "Nuerburgring",
+    "BrandsHatch",
+    "Oschersleben"
+  ],
+  "mix_50": "arithmetic mean including the pit signal",
+  "initialization": "validation-selected dry weights",
+  "validation_interval": 32768,
+  "screening_cases_per_track": 2,
+  "pit_priority_reward": {
+    "wait_per_second": 1.5,
+    "progress_cost_per_meter": 1.25,
+    "braking_per_mps": 1.2,
+    "service_bonus": 12.0
+  },
+  "screening_laps": [
+    10,
+    20
+  ],
+  "dry_checkpoint_blocks": {
+    "50": 29,
+    "100": 28
+  },
+  "dry_selection_scope": "reproduced fixed checkpoint test",
+  "dynamics_observation": [
+    "yaw_rate",
+    "prev_steer",
+    "prev_speed"
+  ],
+  "final_scenario": "basic",
+  "final_tracks": [
+    "Spa",
+    "Sochi",
+    "Silverstone",
+    "Budapest"
+  ]
+}

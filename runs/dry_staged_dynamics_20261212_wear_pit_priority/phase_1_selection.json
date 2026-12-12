@@ -1,0 +1,97 @@
+{
+  "block": 31,
+  "checkpoint_blocks": {
+    "50": 29,
+    "100": 28
+  },
+  "models": {
+    "50": {
+      "block": 29,
+      "level": 1,
+      "parent_block": 25,
+      "step": 688128,
+      "block_steps": 16384,
+      "speed_profile": null,
+      "generalization": true,
+      "observe_dynamics": true,
+      "corner_starts": 0,
+      "offset_starts": 0,
+      "target_kl": 0.015,
+      "clip_range": 0.15,
+      "validation": {
+        "cases": 40,
+        "finishes": 40,
+        "within_60s": 40,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": 44.96799999999963,
+        "mean_race_s": 44.96799999999963,
+        "race_laps": 1,
+        "observed_completed_laps": 40,
+        "mean_completed_lap_s": 44.96799999999963,
+        "mean_progress": 1.0
+      },
+      "training_finishes": {
+        "Monza": 2,
+        "Shanghai": 3,
+        "Spielberg": 2,
+        "Hockenheim": 1,
+        "MexicoCity": 2,
+        "YasMarina": 1,
+        "IMS": 0,
+        "SaoPaulo": 0,
+        "Sepang": 0,
+        "Austin": 0,
+        "MoscowRaceway": 3,
+        "Zandvoort": 3
+      },
+      "checkpoint_sha256": "4ec66cc91642ebd9e51921366a1940537358f30448c508d3bf801702d1b91298",
+      "staged": true
+    },
+    "100": {
+      "block": 28,
+      "level": 1,
+      "parent_block": 17,
+      "step": 671744,
+      "block_steps": 16384,
+      "speed_profile": null,
+      "generalization": true,
+      "observe_dynamics": true,
+      "corner_starts": 0,
+      "offset_starts": 0,
+      "target_kl": 0.015,
+      "clip_range": 0.15,
+      "validation": {
+        "cases": 40,
+        "finishes": 40,
+        "within_60s": 20,
+        "collisions": 0,
+        "stalls": 0,
+        "timeouts": 0,
+        "mean_lap_s": 64.97000000000037,
+        "mean_race_s": 64.97000000000037,
+        "race_laps": 1,
+        "observed_completed_laps": 40,
+        "mean_completed_lap_s": 64.97000000000037,
+        "mean_progress": 1.0
+      },
+      "training_finishes": {
+        "Monza": 2,
+        "Shanghai": 1,
+        "Spielberg": 0,
+        "Hockenheim": 1,
+        "MexicoCity": 1,
+        "YasMarina": 0,
+        "IMS": 1,
+        "SaoPaulo": 0,
+        "Sepang": 2,
+        "Austin": 0,
+        "MoscowRaceway": 1,
+        "Zandvoort": 1
+      },
+      "checkpoint_sha256": "62a59a401396e5160000385083ec20b6b31e5cd2183b561f5da6f447d661ecd8",
+      "staged": true
+    }
+  }
+}

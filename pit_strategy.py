@@ -133,10 +133,17 @@ def grip_loss(durability, cliff=False):
 
 
 class WearEnv(race.GuidelineEnv):
-    def __init__(self, *args, cliff=False, wear_signal="durability", **kwargs):
+    def __init__(self, *args, cliff=False, wear_signal="durability", wear_aware_map=False, **kwargs):
         self.cliff = cliff
         self.wear_signal = wear_signal
         super().__init__(*args, **kwargs)
+        if wear_aware_map and self.mode == 100:
+            raise ValueError("An adaptive map profile requires a map component.")
+        self.wear_aware_map = wear_aware_map
+
+    def map_control(self, steer, throttle, *, record=True):
+        grip = self.grip_fraction() if self.wear and self.wear_aware_map else 1.
+        return super().map_control(steer, throttle, record=record, grip=grip)
 
     def grip_fraction(self):
         return 1. - float(grip_loss(self.durability, self.cliff))
@@ -226,6 +233,7 @@ class PitEnv(WearEnv):
         car.state[3] = 0.
         car.state[5:7] = 0.
         # The stop does not count as driving steps or a lack of forward progress.
+        self.previous_control = (0., 0.)
         for _ in range(round(PIT_SECONDS / race.race.DT)):
             self.raw = self.sim.step(np.zeros((1, 2)))
         self.simulated_seconds += PIT_SECONDS

@@ -158,11 +158,12 @@ class TrackEnv(gym.Env):
                 raise ValueError(f"Centerline outside occupancy map: {self.track}")
             wall_distance = scanner.dt[rows, cols]
             lateral = self.map_pace * np.clip(wall_distance / 1.2, 0.55, 1.0)
-            speed_sq = np.minimum(self.speed_cap ** 2, lateral / np.maximum(self.curvature, 0.015))
+            speed_sq = lateral / np.maximum(self.curvature, 0.015)
             for _ in range(2):  # Brake before corners, including corners across the lap seam.
                 for i in reversed(range(len(speed_sq))):
                     speed_sq[i] = min(speed_sq[i], speed_sq[(i + 1) % len(speed_sq)] + 9.0 * self.lens[i])
-            self.profile = np.sqrt(speed_sq)
+            self.uncapped_profile = np.sqrt(speed_sq)
+            self.profile = np.minimum(self.speed_cap, self.uncapped_profile)
             self.profile_track = self.track
 
     def ahead_segment(self, distance):
@@ -170,7 +171,7 @@ class TrackEnv(gym.Env):
         i = int(np.searchsorted(self.arc_index, arc, side="right") - 1)
         return i, (arc - self.arc_index[i]) / self.lens[i]
 
-    def map_control(self, steer, throttle, *, record=True):
+    def map_control(self, steer, throttle, *, record=True, grip=1.):
         speed = max(0.0, float(self.raw["linear_vels_x"][0]))
         i, frac = self.ahead_segment(0.45 + 0.19 * speed)
         xy = np.array([self.raw["poses_x"][0], self.raw["poses_y"][0]])
@@ -200,7 +201,9 @@ class TrackEnv(gym.Env):
             visible = np.clip((clearance - 5.0) / 5.0, 0.0, 1.0)
             aligned = max(0.0, 1.0 - abs(steering) / 0.07)
             cruise += (self.straight_cruise - cruise) * road * visible * aligned
-        target = min(cruise, self.profile[i]) * speed_factor
+        # Scaling v² scales both the curve speed limits and the braking budget.
+        profile_speed = self.uncapped_profile[i] * math.sqrt(grip)
+        target = min(cruise, self.speed_cap, profile_speed) * speed_factor
         return float(steering), float(min(target, speed + 1.5, self.speed_cap))
 
     def observation(self):
@@ -280,7 +283,8 @@ class TrackEnv(gym.Env):
             self.sim.agents[0].scan_rng = np.random.default_rng(seed)
         start_speed = float(options.get("initial_speed_mps", 0.0))
         self.sim.agents[0].state[3] = start_speed
-        self.raw = self.sim.step(np.array([[0., start_speed]]))
+        self.previous_control = (0., start_speed)
+        self.raw = self.sim.step(np.array([self.previous_control]))
         if self.raw["collisions"][0]:
             raise RuntimeError(f"Collision at spawn {track}/{i}")
         self.segment = i
@@ -342,6 +346,7 @@ class TrackEnv(gym.Env):
         else:
             self.corner_speed_sum += float(self.raw["linear_vels_x"][0])
         steering, target = self.command(action)
+        self.previous_control = (steering, target)
         self.peak_target_speed = max(self.peak_target_speed, target)
         control = np.array([[steering, target]])
         start = self.simulated_seconds

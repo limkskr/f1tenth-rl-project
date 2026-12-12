@@ -15,6 +15,8 @@ def render(trace, max_frames=None):
         path = data["path"]
         result = str(data["result"]) if "result" in data else ""
         peak_pose = data["peak_pose"] if "peak_pose" in data else None
+        race_laps = int(data["race_laps"]) if "race_laps" in data else None
+        lap_end_times = data["lap_end_times"] if race_laps is not None else None
     exact_peak = peak_pose is not None
     peak_index = int(np.argmax(path[:, 4]))
     if exact_peak:
@@ -36,11 +38,19 @@ def render(trace, max_frames=None):
             bbox=dict(facecolor="white", edgecolor=".8", alpha=0.9))
 
     def frame(i):
-        trail.set_data(path[: i + 1, 1], path[: i + 1, 2])
+        lap = ""
+        start = 0
+        if lap_end_times is not None:
+            completed = int(np.searchsorted(lap_end_times, path[i, 0] + 1e-8, side="right"))
+            current = min(completed + 1, race_laps)
+            lap = f"   Lap {current}/{race_laps}"
+            if current > 1:
+                start = int(np.searchsorted(path[:, 0], lap_end_times[current - 2]))
+        trail.set_data(path[start : i + 1, 1], path[start : i + 1, 2])
         dot.set_data(path[i : i + 1, 1], path[i : i + 1, 2])
         ending = f"   {result}" if i == len(path) - 1 else ""
         marker = "   PEAK" if i == peak_index else ""
-        ax.set_title(f"{trace.stem}   {path[i, 0]:.2f} s   {path[i, 4]:.2f} m/s{marker}{ending}")
+        ax.set_title(f"{trace.stem}{lap}   {path[i, 0]:.2f} s   {path[i, 4]:.2f} m/s{marker}{ending}")
         return trail, dot
 
     indices = np.unique(np.r_[np.arange(0, len(path), 4), len(path) - 1])

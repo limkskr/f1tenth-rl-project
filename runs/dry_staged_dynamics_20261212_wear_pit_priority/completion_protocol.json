@@ -1,0 +1,107 @@
+{
+  "modes": [
+    50,
+    100
+  ],
+  "seed": 827,
+  "initialization": "random; no teacher or prior checkpoint",
+  "mix_50": "arithmetic mean of classical and PPO commands",
+  "sensor_frames": 4,
+  "steps_per_model": 524288,
+  "initial_block_steps": 32768,
+  "speed_block_steps": 16384,
+  "completion_reward": {
+    "collision": 150.0,
+    "timeout": 120.0,
+    "finish": 105.0
+  },
+  "levels": [
+    [
+      0.5,
+      0.0
+    ],
+    [
+      1.0,
+      0.5
+    ],
+    [
+      1.0,
+      0.5
+    ],
+    [
+      1.5,
+      1.0
+    ],
+    [
+      2.0,
+      1.5
+    ],
+    [
+      2.0,
+      2.5
+    ]
+  ],
+  "train_tracks": [
+    "Monza",
+    "Shanghai",
+    "Spielberg",
+    "Hockenheim",
+    "MexicoCity",
+    "YasMarina",
+    "IMS",
+    "SaoPaulo",
+    "Sepang",
+    "Austin",
+    "MoscowRaceway",
+    "Zandvoort"
+  ],
+  "validation_tracks": [
+    "Melbourne",
+    "Nuerburgring",
+    "BrandsHatch",
+    "Oschersleben"
+  ],
+  "completions_per_track": 3,
+  "validation_cases_per_track": 10,
+  "speed_gate": "both policies must finish all validation starts and maintain paired mean lap time",
+  "vehicle_speed_cap": 20.0,
+  "test_tracks": [
+    "Spa",
+    "Sochi",
+    "Silverstone",
+    "Budapest"
+  ],
+  "reserve_tracks": [
+    "Sakhir",
+    "Montreal",
+    "Catalunya"
+  ],
+  "test_scenarios": [
+    "basic"
+  ],
+  "generalization": {
+    "training_map_rotations_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "reward": "common corner load and alignment costs",
+    "corner_start_probability": [
+      0.35,
+      0.55
+    ],
+    "stress_validation": "double yaw error and add 2 m/s to initial speed"
+  },
+  "dynamics_observation": [
+    "yaw_rate",
+    "prev_steer",
+    "prev_speed"
+  ],
+  "training_stages": [
+    "ordinary starts",
+    "modest straight-line speed",
+    "corner recovery",
+    "gradual lap-time improvement"
+  ]
+}

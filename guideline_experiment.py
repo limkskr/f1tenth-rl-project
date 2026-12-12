@@ -1,6 +1,7 @@
 """Whole-map F1TENTH experiment specified by the research guideline."""
 
 import argparse
+from copy import deepcopy
 from enum import IntEnum
 import hashlib
 import itertools
@@ -20,7 +21,7 @@ import run_ppo as race
 
 TRACK_SPLIT = {
     "straight_high_hairpin_low": (("Monza", "Shanghai", "Spielberg"), "Melbourne", "Spa", "Sakhir"),
-    "straight_high_hairpin_high": (("Hockenheim", "MexicoCity", "YasMarina"), "Nuerburgring", "Montreal", "Sochi"),
+    "straight_high_hairpin_high": (("Hockenheim", "MexicoCity", "YasMarina"), "Nuerburgring", "Sochi", "Montreal"),
     "straight_low_hairpin_low": (("IMS", "SaoPaulo", "Sepang"), "BrandsHatch", "Silverstone", None),
     "straight_low_hairpin_high": (("Austin", "MoscowRaceway", "Zandvoort"), "Oschersleben", "Budapest", "Catalunya"),
 }
@@ -28,6 +29,8 @@ TRAIN = tuple(track for training, *_ in TRACK_SPLIT.values() for track in traini
 VALID = tuple(validation for _, validation, _, _ in TRACK_SPLIT.values())
 FINAL = tuple(test for _, _, test, _ in TRACK_SPLIT.values())
 RESERVE = tuple(reserve for _, _, _, reserve in TRACK_SPLIT.values() if reserve is not None)
+PREVIOUS_FINAL = tuple("Montreal" if track == "Sochi" else track for track in FINAL)
+PREVIOUS_RESERVE = tuple("Sochi" if track == "Montreal" else track for track in RESERVE)
 TRACK_TYPES = {track: track_type for track_type, (training, validation, test, reserve) in TRACK_SPLIT.items()
                for track in (*training, validation, test, reserve) if track is not None}
 CASES = 10
@@ -38,25 +41,45 @@ CLIFF_WEAR_RATE = .006
 IMAGE_SIZE = 64
 WEIGHTS = dict(progress=1., finish=50., collision=30., time=.5)
 SCENARIOS = ("basic", "yaw", "speed")
+FINAL_SCENARIOS = ("basic",)
 MODES = (0, 50, 100)
+DYNAMICS_CHANNELS = ("yaw_rate", "prev_steer", "prev_speed")
 
 
 class Phase(IntEnum):
     DEVELOPMENT = 0
     FINAL = 1
+    RESERVE = 2
+    PREVIOUS_FINAL = 3
+    PREVIOUS_RESERVE = 4
+
+
+PHASE_TRACKS = {Phase.DEVELOPMENT: TRAIN + VALID, Phase.FINAL: FINAL, Phase.RESERVE: RESERVE,
+                Phase.PREVIOUS_FINAL: PREVIOUS_FINAL, Phase.PREVIOUS_RESERVE: PREVIOUS_RESERVE}
+
+
+def test_phase(tracks, *, reserve=False):
+    current, previous = ((Phase.RESERVE, Phase.PREVIOUS_RESERVE) if reserve else (Phase.FINAL, Phase.PREVIOUS_FINAL))
+    requested = set(tracks)
+    if requested.issubset(PHASE_TRACKS[current]):
+        return current
+    if requested.issubset(PHASE_TRACKS[previous]):
+        return previous
+    raise ValueError("The requested tracks do not match an experiment split.")
 
 
 class GuidelineEnv(race.TrackEnv):
     def __init__(self, tracks, mode, seed, pace, phase=Phase.DEVELOPMENT, wear=False, stall_penalty=20.,
                  time_cost=WEIGHTS["time"], wear_rate=WEAR_RATE, speed_progress=0., straight_progress=0., frames=4,
-                 observe_durability=None, laps=1):
-        allowed = FINAL if phase == Phase.FINAL else TRAIN + VALID
+                 observe_durability=None, laps=1, *, observe_dynamics=False):
+        allowed = PHASE_TRACKS[phase]
         if not set(tracks).issubset(allowed) or mode not in MODES:
             raise ValueError("Track or control mode is outside the protocol.")
         self.tracks = tracks
         self.mode = mode
         self.wear = wear
         self.observe_durability = wear if observe_durability is None else observe_durability
+        self.observe_dynamics = observe_dynamics
         self.wear_rate = wear_rate
         self.race_laps = laps
         self.speed_progress = speed_progress
@@ -66,12 +89,15 @@ class GuidelineEnv(race.TrackEnv):
                          stall_penalty=stall_penalty,
                          map_pace=pace if mode < 100 else 0, straight_cruise=20 if mode < 100 else 13,
                          residual_mode="off" if mode < 100 else "legacy",
-                         final_test=phase == Phase.FINAL)
+                         final_test=phase != Phase.DEVELOPMENT)
         for counts in self.exposure.values():
             counts.update(timeouts=0, failure_progress=[])
+        sensor_size = frames * race.FRAME_SIZE + int(self.observe_durability)
+        if self.observe_dynamics:
+            sensor_size += len(DYNAMICS_CHANNELS)
         self.observation_space = gym.spaces.Dict({
             "map": gym.spaces.Box(0, 255, (1, IMAGE_SIZE, IMAGE_SIZE), np.uint8),
-            "sensors": gym.spaces.Box(0, 1, (frames * race.FRAME_SIZE + int(self.observe_durability),), np.float32),
+            "sensors": gym.spaces.Box(0, 1, (sensor_size,), np.float32),
         })
 
     def next_track(self):
@@ -104,6 +130,13 @@ class GuidelineEnv(race.TrackEnv):
                 image = ImageOps.pad(source.convert("L"), (IMAGE_SIZE, IMAGE_SIZE),
                                      method=Image.Resampling.BOX, color=0)
                 self.images[self.track] = np.asarray(image, dtype=np.uint8)[None]
+        if self.observe_dynamics:
+            steer, speed = self.previous_control
+            yaw_rate = float(self.raw["ang_vels_z"][0])
+            dynamics = np.array([(1. + np.clip(yaw_rate / 6., -1., 1.)) / 2.,
+                                 (1. + np.clip(steer / race.PARAMS["s_max"], -1., 1.)) / 2.,
+                                 np.clip(speed / self.speed_cap, 0., 1.)], dtype=np.float32)
+            sensors = np.concatenate((sensors, dynamics))
         if self.observe_durability:
             sensors = np.append(sensors, np.float32(self.durability_feature()))
         return {"map": self.images[self.track], "sensors": sensors}
@@ -161,7 +194,10 @@ class GuidelineEnv(race.TrackEnv):
                                   (1. + .5 * min(abs(speed) / SPEED_CAP, 1.)**2 + corner_load))
             self.update_grip()
             if self.observe_durability:
-                obs["sensors"][self.frames.maxlen * race.FRAME_SIZE] = self.durability_feature()
+                index = self.frames.maxlen * race.FRAME_SIZE
+                if self.observe_dynamics:
+                    index += len(DYNAMICS_CHANNELS)
+                obs["sensors"][index] = self.durability_feature()
         if not info["collision"] and self.progress >= (len(self.lap_records) + 1) * self.length:
             self.lap_records.append(dict(lap=len(self.lap_records) + 1,
                                          seconds=self.simulated_seconds - self.lap_started_at,
@@ -212,25 +248,34 @@ class WholeMapAndVisibility(WholeMapFeatures):
 def evaluate(policy, tracks, mode, pace, scenario="basic", wear=False, durability=100.,
              phase=Phase.DEVELOPMENT, traces=None, stall_penalty=20., time_cost=WEIGHTS["time"], wear_rate=WEAR_RATE,
              speed_progress=0., straight_progress=0., frames=4, *, env_factory=GuidelineEnv, laps=1,
-             cases=CASES, observe_durability=None):
+             cases=CASES, observe_durability=None, replay_dir=None, observe_dynamics=False):
     if laps > 1 and durability != 100.:
         raise ValueError("Continuous races start with fresh tires.")
     rows = []
+    inputs = {}
+    if observe_durability is not None:
+        inputs["observe_durability"] = observe_durability
+    if observe_dynamics:
+        inputs["observe_dynamics"] = True
     for track in tracks:
+        replays = []
         env = env_factory((track,), mode, 110, pace, phase, wear, stall_penalty, time_cost, wear_rate,
-                          speed_progress, straight_progress, frames, laps=laps, **(
-                              {} if observe_durability is None else {"observe_durability": observe_durability}))
+                          speed_progress, straight_progress, frames, laps=laps, **inputs)
         for case in range(cases):
             index = int(np.searchsorted(env.arc_index, env.length * case / cases, side="right") - 1)
-            yaw = math.radians((-8, -4, 0, 4, 8)[case % 5]) if scenario == "yaw" else (-1)**case * .025
-            speed = case % 5 if scenario == "speed" else 0.
+            yaw = (math.radians((-8, -4, 0, 4, 8)[case % 5])
+                   if scenario in ("yaw", "combined") else (-1)**case * .025)
+            speed = (case // 5 + 2 * case) % 5 if scenario == "combined" else case % 5 if scenario == "speed" else 0.
             obs, _ = env.reset(seed=110 + case, options=dict(index=index, yaw_offset=yaw,
                                                            initial_speed_mps=speed, durability=durability))
             commands, total_reward = [], 0.
+            path = [env.pose_row()] if replay_dir is not None else None
             while True:
                 action = policy.predict(obs, deterministic=True)[0] if mode else (0., 1.)
                 obs, reward, done, timeout, info = env.step(action)
                 total_reward += reward
+                if path is not None:
+                    path.append(env.pose_row())
                 if traces is not None:
                     commands.append(dict(t=env.simulated_seconds, mu=info["applied_mu"], **info["commands"]))
                 if done or timeout:
@@ -255,6 +300,16 @@ def evaluate(policy, tracks, mode, pace, scenario="basic", wear=False, durabilit
                 rows[-1]["pit_mix"] = env.pit_mix
             if traces is not None:
                 race.write_json(traces / f"{track}_{case}.json", commands)
+            if path is not None:
+                replays.append((rows[-1], np.asarray(path), env.peak_pose))
+        if replays:
+            replays.sort(key=lambda entry: (entry[0]["result"] != "finish", entry[0]["seconds"]))
+            finishes = sum(row["result"] == "finish" for row, _, _ in replays)
+            row, path, peak = replays[finishes // 2] if finishes else max(replays, key=lambda e: e[0]["progress"])
+            replay_dir.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(replay_dir / f"{track}_{row['case']}.npz", path=path, peak_pose=peak,
+                                result=row["result"], race_laps=laps,
+                                lap_end_times=np.cumsum([lap["seconds"] for lap in row["lap_records"]]))
         env.close()
     return rows
 
@@ -305,7 +360,8 @@ def save_results(output, rows):
     print(report["overall"], flush=True)
 
 
-def rebuild_sensor_history(parent, env, seed, learning_rate, *, gamma=None, gae_lambda=None):
+def rebuild_sensor_history(parent, env, seed, learning_rate, *, gamma=None, gae_lambda=None,
+                           preserve_optimizer=False):
     """Transfer a policy while initializing new observations and controls."""
     old_size = parent.observation_space["sensors"].shape[0]
     new_size = env.observation_space["sensors"].shape[0]
@@ -341,6 +397,22 @@ def rebuild_sensor_history(parent, env, seed, learning_rate, *, gamma=None, gae_
         weights["action_net.weight"][-1].zero_()
         weights["action_net.bias"][-1] = -.6
     model.policy.load_state_dict(weights)
+    if preserve_optimizer:
+        if old_frames != new_frames or old_actions != new_actions:
+            raise ValueError("Optimizer transfer requires unchanged frame and action counts.")
+        optimizer = deepcopy(parent.policy.optimizer.state_dict())
+        for group, old, new in zip(optimizer["param_groups"], parent.policy.optimizer.param_groups,
+                                   model.policy.optimizer.param_groups, strict=True):
+            for key, old_param, new_param in zip(group["params"], old["params"], new["params"], strict=True):
+                if old_param.shape == new_param.shape:
+                    continue
+                extension = new_size - old_size
+                if old_param.ndim != 2 or new_param.shape != (old_param.shape[0], old_param.shape[1] + extension):
+                    raise ValueError("Only the sensor input weights can grow during optimizer transfer.")
+                for name, buffer in optimizer["state"].get(key, {}).items():
+                    if isinstance(buffer, torch.Tensor) and buffer.shape == old_param.shape:
+                        optimizer["state"][key][name] = nn.functional.pad(buffer, (0, extension))
+        model.policy.optimizer.load_state_dict(optimizer)
     model.num_timesteps = parent.num_timesteps
     return model
 
@@ -466,7 +538,7 @@ def final_test(args):
             validation_counts.append(report["overall"]["finishes"])
         minimum = min(validation_counts)
         raise ValueError(f"Final test opens the reserved tracks. Confirm frozen models with --confirm. Lowest validation: {minimum}/40.")
-    manifest = dict(models=entries, cases=CASES, laps=configs[0].get("laps", 1), tracks=FINAL,
+    manifest = dict(models=entries, cases=CASES, laps=configs[0].get("laps", 1), tracks=FINAL, scenarios=FINAL_SCENARIOS,
                     code={name: digest(race.HERE / name) for name in ("guideline_experiment.py", "run_ppo.py")})
     folder.mkdir(parents=True, exist_ok=True)
     lock = folder / "manifest.json"
@@ -478,7 +550,7 @@ def final_test(args):
             json.dump(manifest, file, indent=2)
     for model_path in [None, *models]:
         model, config = read_model(model_path) if model_path else (None, dict(configs[0], mode=0))
-        for scenario in SCENARIOS:
+        for scenario in FINAL_SCENARIOS:
             out = folder / f"{config['mode']}_{config['seed']}_{scenario}_d100"
             if (out / "metrics.json").exists():
                 continue
