@@ -13,4 +13,4 @@ function show(){
  for(const m of (mode.value=='all'?['0','50','100']:[mode.value])){
  let link=document.createElement('a'),im=new Image();link.href=im.src='phase'+phase.value+'/'+track.value+'_ppo'+m+'.gif';im.alt=track.value+' PPO '+m+'%';link.append(im);panel.append(link)}
 }
-for(const x of [phase,track,mode])x.onchange=show;show()</script></html>
+for(const x of [phase,track,mode])x.onchange=show;show()</script><p><a href="phase2_detailed/index.html">Phase 2 detailed pit-stop GIFs (40? driving, 2? pit manoeuvres)</a></p></html>

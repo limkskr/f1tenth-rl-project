@@ -30,3 +30,8 @@
 python render_replays.py --phase 1
 python render_replays.py --phase 2
 ```
+
+
+## Phase 2 detailed pit-stop replays
+
+The `phase2_detailed/` folder contains the three available trajectory replays. Ordinary driving is accelerated 40?; pit approach, braking, service and restart are shown at 2?. The overlay shows current speed, lap, tire durability, pit phase and stop count. Open [`phase2_detailed/index.html`](phase2_detailed/index.html) for the gallery. These are visualizations of existing logged trajectories; no training or new evaluation was run.
