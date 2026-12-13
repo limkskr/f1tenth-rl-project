@@ -1,0 +1,7 @@
+{
+  "target_kl": 0.015,
+  "clip_range": 0.15,
+  "required_consecutive_validations": 2,
+  "speed_gate": "both policies must finish all validation starts and maintain paired mean lap time",
+  "rollback": "best validated checkpoint per policy"
+}

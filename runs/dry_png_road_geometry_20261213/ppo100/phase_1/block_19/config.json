@@ -1,0 +1,61 @@
+{
+  "mode": 100,
+  "seed": 827,
+  "pace": 8.0,
+  "sensor_frames": 4,
+  "stall_penalty": 60.0,
+  "tracks": [
+    "Monza",
+    "Shanghai",
+    "Spielberg",
+    "Hockenheim",
+    "MexicoCity",
+    "YasMarina",
+    "IMS",
+    "SaoPaulo",
+    "Sepang",
+    "Austin",
+    "MoscowRaceway",
+    "Zandvoort"
+  ],
+  "stages": [
+    [
+      0.5,
+      0.0
+    ],
+    [
+      1.0,
+      0.5
+    ],
+    [
+      1.0,
+      0.5
+    ],
+    [
+      1.5,
+      1.0
+    ],
+    [
+      2.0,
+      1.5
+    ],
+    [
+      2.0,
+      2.5
+    ]
+  ],
+  "weights": {
+    "progress": 1.0,
+    "finish": 105.0,
+    "collision": 150.0,
+    "time": 0.5,
+    "timeout": 120.0
+  },
+  "initialization": "random weights; PPO only",
+  "residual_mix": false,
+  "observe_dynamics": true,
+  "learning_rate": 0.00012,
+  "observe_map_pose": true,
+  "observe_road_geometry": true,
+  "reverse_training_probability": 0.2
+}

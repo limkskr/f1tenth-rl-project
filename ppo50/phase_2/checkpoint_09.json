@@ -1,0 +1,222 @@
+{
+  "steps": 294912,
+  "source_sha256": "1229f70c6e48d9453db9bcc02c4dadf7927d4080d91b5bf522aa39eab28aa4dc",
+  "checkpoint_sha256": "864055bf378f16899d4f3b941cdd046965d89f6035444c86e0700ca7559dcaa6",
+  "start_action_std": [
+    0.014197773300111294,
+    0.050302065908908844,
+    0.07000000029802322,
+    0.20489631593227386
+  ],
+  "below_70_steps": 8363,
+  "below_50_steps": 30,
+  "replacement_bonus": 0.0,
+  "tracks": {
+    "Monza": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "Shanghai": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "Spielberg": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "Hockenheim": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "MexicoCity": {
+      "starts": 1,
+      "steps": 11247,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 1,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "YasMarina": {
+      "starts": 1,
+      "steps": 10562,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "IMS": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "SaoPaulo": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "Sepang": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "Austin": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "MoscowRaceway": {
+      "starts": 1,
+      "steps": 10959,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 1,
+      "timeouts": 0,
+      "failure_progress": []
+    },
+    "Zandvoort": {
+      "starts": 0,
+      "steps": 0,
+      "collisions": 0,
+      "stalls": 0,
+      "finishes": 0,
+      "timeouts": 0,
+      "failure_progress": []
+    }
+  },
+  "pit_stops": 4,
+  "pit_requests": 4,
+  "min_durability": 49.49096014868424,
+  "training_start_durabilities": [
+    100.0,
+    100.0,
+    49.56806616118228
+  ],
+  "pit_std_trace": [
+    [
+      262144,
+      0.07
+    ],
+    [
+      264192,
+      0.069765625
+    ],
+    [
+      266240,
+      0.06953125
+    ],
+    [
+      268288,
+      0.06929687500000001
+    ],
+    [
+      270336,
+      0.0690625
+    ],
+    [
+      272384,
+      0.068828125
+    ],
+    [
+      274432,
+      0.06859375000000001
+    ],
+    [
+      276480,
+      0.068359375
+    ],
+    [
+      278528,
+      0.068125
+    ],
+    [
+      280576,
+      0.06789062500000001
+    ],
+    [
+      282624,
+      0.06765625
+    ],
+    [
+      284672,
+      0.067421875
+    ],
+    [
+      286720,
+      0.06718750000000001
+    ],
+    [
+      288768,
+      0.066953125
+    ],
+    [
+      290816,
+      0.06671875
+    ],
+    [
+      292864,
+      0.06648437500000001
+    ],
+    [
+      294912,
+      0.06625
+    ]
+  ],
+  "grip_cost_total": 12.323549253792148,
+  "horizons": {
+    "20": {
+      "starts": 3,
+      "steps": 32768,
+      "finishes": 2,
+      "collisions": 0,
+      "stalls": 0,
+      "below_70_steps": 8363,
+      "max_laps": 20
+    }
+  },
+  "next_race_index": 38,
+  "cosine_learning_rate": {
+    "start_step": 98304,
+    "end_step": 524288,
+    "start_rate": 7.5e-05,
+    "end_rate": 5e-05
+  },
+  "learning_rate_end": 6.400670850319154e-05
+}

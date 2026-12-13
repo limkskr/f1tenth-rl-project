@@ -1,0 +1,4532 @@
+[
+  {
+    "track": "Melbourne",
+    "case": 0,
+    "result": "finish",
+    "seconds": 96.40000000001241,
+    "progress": 1.0002240069441617,
+    "start_index": 0,
+    "yaw_rad": -0.13962634015954636,
+    "initial_speed_mps": 0,
+    "seed": 110,
+    "min_clearance_m": 0.4226318436566225,
+    "corner_entries": [
+      {
+        "progress_m": 33.04574943908753,
+        "speed_mps": 4.758246476628076,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 97.72538659817494,
+        "speed_mps": 4.793186555275571,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 110.64987118526699,
+        "speed_mps": 4.589717337159919,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 130.97852747900012,
+        "speed_mps": 4.873139538172369,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 168.87287112482514,
+        "speed_mps": 4.673984970127869,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 228.42490126687838,
+        "speed_mps": 4.3922934063266394,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 236.6178656941204,
+        "speed_mps": 4.797535687887135,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 299.9217711560649,
+        "speed_mps": 4.824548777706838,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 311.538010002028,
+        "speed_mps": 4.853339295201642,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 373.00159729329334,
+        "speed_mps": 4.409485203623038,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 394.8479862228335,
+        "speed_mps": 4.639050630717112,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 417.9972617127957,
+        "speed_mps": 3.9703111435345835,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 430.0943703552061,
+        "speed_mps": 4.653265521104311,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 427.9756998574484,
+    "peak_speed_mps": 5.0934977779867,
+    "sector_times_s": {
+      "straight": 63.92000000001076,
+      "bend": 26.64000000000094,
+      "hairpin": 5.840000000000714
+    },
+    "sector_progress_m": {
+      "straight": 313.4320910948654,
+      "bend": 131.64268006449413,
+      "hairpin": 29.300928698101245
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 96.40000000001241,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.45375046133995056,
+      0.7225897312164307
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 1,
+    "result": "finish",
+    "seconds": 95.92000000001217,
+    "progress": 1.0000511838549238,
+    "start_index": 105,
+    "yaw_rad": -0.06981317007977318,
+    "initial_speed_mps": 2,
+    "seed": 111,
+    "min_clearance_m": 0.4195310759702635,
+    "corner_entries": [
+      {
+        "progress_m": 50.87257082680489,
+        "speed_mps": 4.782659447453723,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 63.82894802386349,
+        "speed_mps": 4.547346273726492,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 83.7480494229386,
+        "speed_mps": 4.901638164675932,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 121.78705119779221,
+        "speed_mps": 4.68587406409713,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 181.20636030606394,
+        "speed_mps": 4.541805560164496,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 189.36673989247163,
+        "speed_mps": 4.779327263240758,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 252.90717539958473,
+        "speed_mps": 4.857135429463049,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 264.58828052272196,
+        "speed_mps": 4.866650365705183,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 325.88722630590706,
+        "speed_mps": 4.474269702702339,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 347.7939548507337,
+        "speed_mps": 4.652908762091342,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 371.01960790993587,
+        "speed_mps": 3.9686119608445427,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 383.1342870281025,
+        "speed_mps": 4.634280490889023,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 460.2488148828568,
+        "speed_mps": 4.787152498965344,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 428.3737351442047,
+    "peak_speed_mps": 5.106276312159272,
+    "sector_times_s": {
+      "straight": 63.20000000000829,
+      "bend": 26.56000000000302,
+      "hairpin": 6.1600000000008635
+    },
+    "sector_progress_m": {
+      "straight": 312.6691110901063,
+      "bend": 131.0200216366055,
+      "hairpin": 30.60460241750519
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 95.92000000001217,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.32274189591407776,
+      0.521436870098114
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 2,
+    "result": "finish",
+    "seconds": 95.44000000001192,
+    "progress": 1.0004591963519716,
+    "start_index": 211,
+    "yaw_rad": 0.0,
+    "initial_speed_mps": 4,
+    "seed": 112,
+    "min_clearance_m": 0.4182025034943364,
+    "corner_entries": [
+      {
+        "progress_m": 3.2825579266736327,
+        "speed_mps": 4.815887176426375,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 16.33118974230399,
+        "speed_mps": 4.6227340176973115,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 36.35865450971764,
+        "speed_mps": 4.921494660284711,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 74.47242300183072,
+        "speed_mps": 4.697452076108906,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 134.0026583932945,
+        "speed_mps": 4.393648999049642,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 141.84715156111176,
+        "speed_mps": 4.8347757864676195,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 205.7816578842956,
+        "speed_mps": 4.81970715198657,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 217.04473620930912,
+        "speed_mps": 4.88933657622282,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 278.26970948169793,
+        "speed_mps": 4.3548253154317225,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 300.5185905306423,
+        "speed_mps": 4.725220485983523,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 323.7698669475488,
+        "speed_mps": 3.8863341609721678,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 335.77728087910725,
+        "speed_mps": 4.665149539390299,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 412.7902726859611,
+        "speed_mps": 4.77605528478339,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 429.04724301093677,
+    "peak_speed_mps": 5.1243048640245386,
+    "sector_times_s": {
+      "straight": 63.04000000000919,
+      "bend": 26.640000000002253,
+      "hairpin": 5.760000000000479
+    },
+    "sector_progress_m": {
+      "straight": 313.0988676237933,
+      "bend": 132.62315306512048,
+      "hairpin": 28.765222322034845
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 95.44000000001192,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.1548040211200714,
+      0.32041075825691223
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 3,
+    "result": "finish",
+    "seconds": 95.2000000000118,
+    "progress": 1.0005887568624805,
+    "start_index": 317,
+    "yaw_rad": 0.06981317007977318,
+    "initial_speed_mps": 1,
+    "seed": 113,
+    "min_clearance_m": 0.3966054264206331,
+    "corner_entries": [
+      {
+        "progress_m": 27.003347979447398,
+        "speed_mps": 4.701261343570805,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 86.37861453292632,
+        "speed_mps": 4.429048763474221,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 94.64748484717705,
+        "speed_mps": 4.840940214074823,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 158.04116099271104,
+        "speed_mps": 4.843547538546348,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 169.82090131928285,
+        "speed_mps": 4.961787114959985,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 230.97771755293886,
+        "speed_mps": 4.517670512593938,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 252.9859666814572,
+        "speed_mps": 4.741861483254763,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 276.40666582039904,
+        "speed_mps": 3.9618426245211573,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 288.4276830989917,
+        "speed_mps": 4.731307861918605,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 365.37920291779267,
+        "speed_mps": 4.813286702020863,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 430.3613870379159,
+        "speed_mps": 4.8237686742189325,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 443.02972039624626,
+        "speed_mps": 4.651260364102101,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 463.13489655271155,
+        "speed_mps": 4.923611630752697,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 429.34868960431993,
+    "peak_speed_mps": 5.147110760515048,
+    "sector_times_s": {
+      "straight": 62.80000000000893,
+      "bend": 26.240000000001764,
+      "hairpin": 6.160000000001105
+    },
+    "sector_progress_m": {
+      "straight": 312.5755990442407,
+      "bend": 131.2833167208926,
+      "hairpin": 30.689773839198438
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 95.2000000000118,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.2554006278514862,
+      0.12988953292369843
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 4,
+    "result": "finish",
+    "seconds": 94.88000000001163,
+    "progress": 1.0006239967624322,
+    "start_index": 424,
+    "yaw_rad": 0.13962634015954636,
+    "initial_speed_mps": 3,
+    "seed": 114,
+    "min_clearance_m": 0.4180611728235872,
+    "corner_entries": [
+      {
+        "progress_m": 38.57710199610108,
+        "speed_mps": 4.463779589233783,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 46.83860918329725,
+        "speed_mps": 4.840396457887471,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 110.227385435726,
+        "speed_mps": 4.887832323835311,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 122.01911745121808,
+        "speed_mps": 4.948539210241885,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 183.2899037514167,
+        "speed_mps": 4.414313148198054,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 204.96784484356428,
+        "speed_mps": 4.732535858055084,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 228.44396396040875,
+        "speed_mps": 3.9847871226314693,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 240.499543623635,
+        "speed_mps": 4.707368502939826,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 317.5666008892521,
+        "speed_mps": 4.837999513803438,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 382.24793263380093,
+        "speed_mps": 4.869040524492872,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 395.3676252714331,
+        "speed_mps": 4.524638840135892,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 415.41323419132243,
+        "speed_mps": 4.926606882795376,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 453.4712265880548,
+        "speed_mps": 4.741645420660542,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 429.68540281264785,
+    "peak_speed_mps": 5.169309267069583,
+    "sector_times_s": {
+      "straight": 62.88000000000599,
+      "bend": 26.240000000004642,
+      "hairpin": 5.760000000001
+    },
+    "sector_progress_m": {
+      "straight": 314.5024242056519,
+      "bend": 131.11670661041487,
+      "hairpin": 28.946271996592685
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 94.88000000001163,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.4935421943664551,
+      0.09583713114261627
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 5,
+    "result": "finish",
+    "seconds": 95.28000000001184,
+    "progress": 1.0001309856183533,
+    "start_index": 530,
+    "yaw_rad": -0.13962634015954636,
+    "initial_speed_mps": 1,
+    "seed": 115,
+    "min_clearance_m": 0.3937027986375998,
+    "corner_entries": [
+      {
+        "progress_m": 0.0,
+        "speed_mps": 1.0,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 63.04389233938892,
+        "speed_mps": 4.789778907260323,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 74.40814626992304,
+        "speed_mps": 4.923267642241433,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 135.82489581243928,
+        "speed_mps": 4.452936685667844,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 157.78383791215091,
+        "speed_mps": 4.716875669313976,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 181.12386593333056,
+        "speed_mps": 3.871060531585118,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 193.17888040670542,
+        "speed_mps": 4.733011584792901,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 269.95026133664675,
+        "speed_mps": 4.755837064540118,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 334.78078541928846,
+        "speed_mps": 4.846219651519533,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 347.8723851657895,
+        "speed_mps": 4.711445109391359,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 368.04074413328385,
+        "speed_mps": 4.931393016399519,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 405.9345358928143,
+        "speed_mps": 4.706170559013702,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 465.65817622796175,
+        "speed_mps": 4.5558837166104516,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 473.7055626504989,
+        "speed_mps": 4.806599598074403,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 429.0515826834703,
+    "peak_speed_mps": 5.154862126312382,
+    "sector_times_s": {
+      "straight": 62.880000000005644,
+      "bend": 26.480000000004825,
+      "hairpin": 5.920000000001371
+    },
+    "sector_progress_m": {
+      "straight": 313.1022171275834,
+      "bend": 131.7835292906594,
+      "hairpin": 29.44583626523928
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 95.28000000001184,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.5376274585723877,
+      0.30976489186286926
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 6,
+    "result": "finish",
+    "seconds": 95.84000000001213,
+    "progress": 1.000676604181944,
+    "start_index": 636,
+    "yaw_rad": -0.06981317007977318,
+    "initial_speed_mps": 3,
+    "seed": 116,
+    "min_clearance_m": 0.45139992864709105,
+    "corner_entries": [
+      {
+        "progress_m": 15.575577562332342,
+        "speed_mps": 4.796701966646066,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 26.860469491319975,
+        "speed_mps": 4.86926065254955,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 88.32138665881405,
+        "speed_mps": 4.431407151608913,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 110.19987861018751,
+        "speed_mps": 4.696515450453543,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 133.42614145942235,
+        "speed_mps": 3.9515607742578336,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 145.37861844074257,
+        "speed_mps": 4.718533959084585,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 222.47678716168258,
+        "speed_mps": 4.712140293871343,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 287.3406850639699,
+        "speed_mps": 4.803969360520411,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 300.30444069596274,
+        "speed_mps": 4.575121466371509,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 320.6424409087738,
+        "speed_mps": 4.896540837704544,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 358.71746425643903,
+        "speed_mps": 4.698096352607374,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 418.09452751462607,
+        "speed_mps": 4.405138008221095,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 426.2929457825718,
+        "speed_mps": 4.776413392454863,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 428.7503529051016,
+    "peak_speed_mps": 5.122244292884767,
+    "sector_times_s": {
+      "straight": 63.28000000000425,
+      "bend": 26.40000000000731,
+      "hairpin": 6.160000000000565
+    },
+    "sector_progress_m": {
+      "straight": 312.76518706452697,
+      "bend": 130.98611910212426,
+      "hairpin": 30.83904673846274
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 95.84000000001213,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.5739109516143799,
+      0.5556808114051819
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 7,
+    "result": "finish",
+    "seconds": 96.16000000001229,
+    "progress": 1.0006606197955588,
+    "start_index": 742,
+    "yaw_rad": 0.0,
+    "initial_speed_mps": 0,
+    "seed": 117,
+    "min_clearance_m": 0.45354733994603713,
+    "corner_entries": [
+      {
+        "progress_m": 40.76730436654873,
+        "speed_mps": 4.45543184942379,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 62.6856054281036,
+        "speed_mps": 4.707812423034813,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 86.1803457886129,
+        "speed_mps": 3.8763129270424863,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 98.12876013720211,
+        "speed_mps": 4.69798452403018,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 175.21225962827955,
+        "speed_mps": 4.737060684017784,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 240.02835531609855,
+        "speed_mps": 4.786476636964949,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 253.04197137733436,
+        "speed_mps": 4.535217847837805,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 273.4286595251172,
+        "speed_mps": 4.912134243805821,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 311.02987473979954,
+        "speed_mps": 4.675090624700541,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 370.628388784718,
+        "speed_mps": 4.415417454295161,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 378.85873163277824,
+        "speed_mps": 4.7752120105554114,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 442.29163371020553,
+        "speed_mps": 4.775339069634992,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 453.90770126251556,
+        "speed_mps": 4.917550650754875,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 428.4227719987987,
+    "peak_speed_mps": 5.130713826109502,
+    "sector_times_s": {
+      "straight": 63.5200000000063,
+      "bend": 26.800000000005717,
+      "hairpin": 5.840000000000273
+    },
+    "sector_progress_m": {
+      "straight": 313.54822654886186,
+      "bend": 131.60191341138525,
+      "hairpin": 29.432632038564265
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 96.16000000001229,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.7909221649169922,
+      0.6759519577026367
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 8,
+    "result": "finish",
+    "seconds": 96.48000000001245,
+    "progress": 1.0006878223767797,
+    "start_index": 848,
+    "yaw_rad": 0.06981317007977318,
+    "initial_speed_mps": 2,
+    "seed": 118,
+    "min_clearance_m": 0.422314564024197,
+    "corner_entries": [
+      {
+        "progress_m": 15.20751573964344,
+        "speed_mps": 4.651594784701063,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 38.64105607873779,
+        "speed_mps": 3.8917451499583677,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 50.790067266143296,
+        "speed_mps": 4.635555750324872,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 127.84712192405419,
+        "speed_mps": 4.693852605696661,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 192.65636612543136,
+        "speed_mps": 4.7749218734608325,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 205.59031237340724,
+        "speed_mps": 4.543279095996648,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 225.87253904253487,
+        "speed_mps": 4.918966228450071,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 263.7496161974523,
+        "speed_mps": 4.62787149946639,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 323.1142085951768,
+        "speed_mps": 4.492116863807893,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 331.3551802977852,
+        "speed_mps": 4.759856575124802,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 394.78345396838307,
+        "speed_mps": 4.73128675698837,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 406.345682247,
+        "speed_mps": 4.830967187010386,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 467.73557687896573,
+        "speed_mps": 4.460670458773609,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 428.1156733523109,
+    "peak_speed_mps": 5.0883063393505585,
+    "sector_times_s": {
+      "straight": 63.92000000000864,
+      "bend": 26.72000000000324,
+      "hairpin": 5.840000000000572
+    },
+    "sector_progress_m": {
+      "straight": 313.3698861703213,
+      "bend": 131.68625272500185,
+      "hairpin": 29.53953445700006
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 96.48000000001245,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.8430743217468262,
+      0.8988959193229675
+    ]
+  },
+  {
+    "track": "Melbourne",
+    "case": 9,
+    "result": "finish",
+    "seconds": 96.40000000001241,
+    "progress": 1.0003248312185626,
+    "start_index": 954,
+    "yaw_rad": 0.13962634015954636,
+    "initial_speed_mps": 4,
+    "seed": 119,
+    "min_clearance_m": 0.4424466798059734,
+    "corner_entries": [
+      {
+        "progress_m": 3.147198240982277,
+        "speed_mps": 4.632252888290401,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 80.1657675306003,
+        "speed_mps": 4.679717417831126,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 145.03780563846973,
+        "speed_mps": 4.764251886540971,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 158.00305290054075,
+        "speed_mps": 4.551812032548324,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 178.2050070254252,
+        "speed_mps": 4.892502254944883,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 216.41253604508302,
+        "speed_mps": 4.635355929605021,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 275.84670629522066,
+        "speed_mps": 4.511433324622072,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 283.7299654302915,
+        "speed_mps": 4.7676192054548965,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 347.56211352866643,
+        "speed_mps": 4.755199186439798,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 359.1461675124061,
+        "speed_mps": 4.858599718931409,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 420.1683871646135,
+        "speed_mps": 4.314120246207783,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 442.2567895701357,
+        "speed_mps": 4.655328176525929,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 465.64690981604156,
+        "speed_mps": 3.745324326114169,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 428.023517731644,
+    "peak_speed_mps": 5.075554897490358,
+    "sector_times_s": {
+      "straight": 63.76000000000964,
+      "bend": 26.48000000000193,
+      "hairpin": 6.16000000000084
+    },
+    "sector_progress_m": {
+      "straight": 313.0796433791065,
+      "bend": 130.51399424456392,
+      "hairpin": 30.829880107985986
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 96.40000000001241,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.6516585946083069,
+      0.8576014041900635
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 0,
+    "result": "finish",
+    "seconds": 89.68000000000897,
+    "progress": 1.000123906794274,
+    "start_index": 0,
+    "yaw_rad": -0.13962634015954636,
+    "initial_speed_mps": 0,
+    "seed": 110,
+    "min_clearance_m": 0.3553062631411087,
+    "corner_entries": [
+      {
+        "progress_m": 33.24852975997709,
+        "speed_mps": 4.704662796180711,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 47.59226839108263,
+        "speed_mps": 4.773843549453,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 53.57226533467065,
+        "speed_mps": 4.855931382925239,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 70.75392145016596,
+        "speed_mps": 4.3665018764510695,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 82.04705645554796,
+        "speed_mps": 4.878752862181664,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 138.66157186541423,
+        "speed_mps": 4.742067298357215,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 189.56268780746194,
+        "speed_mps": 4.67654320696158,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 193.62057057492476,
+        "speed_mps": 4.412058151527934,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 225.7963612901083,
+        "speed_mps": 4.913016357551668,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 274.90618437212265,
+        "speed_mps": 4.7446466624684795,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 290.97681562737796,
+        "speed_mps": 4.8337899860936435,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 294.8963198854515,
+        "speed_mps": 4.7875940151016385,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 374.2081307483813,
+        "speed_mps": 4.757371001227302,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 378.77210673266745,
+        "speed_mps": 4.995582333720466,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 396.3046930138922,
+        "speed_mps": 4.762429390887073,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 399.9653684258994,
+        "speed_mps": 4.6662701531958035,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 406.4894439618983,
+    "peak_speed_mps": 5.163855049563873,
+    "sector_times_s": {
+      "straight": 58.24000000000683,
+      "bend": 19.920000000001437,
+      "hairpin": 11.520000000000705
+    },
+    "sector_progress_m": {
+      "straight": 290.42977469024663,
+      "bend": 99.76375072889945,
+      "hairpin": 55.97591854276118
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 89.68000000000897,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.6504459381103516,
+      0.29370352625846863
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 1,
+    "result": "finish",
+    "seconds": 89.84000000000906,
+    "progress": 1.0007935036556224,
+    "start_index": 102,
+    "yaw_rad": -0.06981317007977318,
+    "initial_speed_mps": 2,
+    "seed": 111,
+    "min_clearance_m": 0.35086319160872426,
+    "corner_entries": [
+      {
+        "progress_m": 3.3019054145603377,
+        "speed_mps": 4.782492434933087,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 9.33707178575969,
+        "speed_mps": 4.832210399493241,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 26.56964692116179,
+        "speed_mps": 4.329500736154718,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 37.86084425850004,
+        "speed_mps": 4.567262798812605,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 94.32904212954426,
+        "speed_mps": 4.765738011786207,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 145.4554496347948,
+        "speed_mps": 4.687827284104335,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 149.19407690798442,
+        "speed_mps": 4.4100302639647575,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 181.28630378179537,
+        "speed_mps": 4.911892917270699,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 230.66137518450017,
+        "speed_mps": 4.662590507799318,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 246.96094965522843,
+        "speed_mps": 4.792296033512311,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 250.83523094877756,
+        "speed_mps": 4.77208919622014,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 329.8210474231816,
+        "speed_mps": 4.85028014318062,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 334.52917523898054,
+        "speed_mps": 4.979476370325895,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 352.3628887919908,
+        "speed_mps": 4.760529774084767,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 355.61343882824264,
+        "speed_mps": 4.643429724383767,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 435.0587072397566,
+        "speed_mps": 4.694857333607711,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 406.6281606081825,
+    "peak_speed_mps": 5.141370020500378,
+    "sector_times_s": {
+      "straight": 58.240000000005935,
+      "bend": 20.160000000001283,
+      "hairpin": 11.440000000001842
+    },
+    "sector_progress_m": {
+      "straight": 290.55173756014506,
+      "bend": 100.56193635024027,
+      "hairpin": 55.354486697806266
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 89.84000000000906,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.48770368099212646,
+      0.37656155228614807
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 2,
+    "result": "finish",
+    "seconds": 89.9200000000091,
+    "progress": 1.000129574084101,
+    "start_index": 205,
+    "yaw_rad": 0.0,
+    "initial_speed_mps": 4,
+    "seed": 112,
+    "min_clearance_m": 0.2947585521545471,
+    "corner_entries": [
+      {
+        "progress_m": 49.42023519931061,
+        "speed_mps": 4.766275266612966,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 100.85985213806575,
+        "speed_mps": 4.659104636445485,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 104.54756551783765,
+        "speed_mps": 4.359081174112849,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 136.9177807117093,
+        "speed_mps": 4.931709723332581,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 186.2002772839559,
+        "speed_mps": 4.647242581580176,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 202.38811162559338,
+        "speed_mps": 4.7929501675093364,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 206.25276064849223,
+        "speed_mps": 4.775481657587157,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 285.1149116172786,
+        "speed_mps": 4.827837238703928,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 289.808292560439,
+        "speed_mps": 4.964380169751549,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 307.5970713315204,
+        "speed_mps": 4.750830989209197,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 310.8579076592878,
+        "speed_mps": 4.643918254949001,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 390.5825446267379,
+        "speed_mps": 4.686185616566987,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 404.810596281118,
+        "speed_mps": 4.748549944670468,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 410.7874127760974,
+        "speed_mps": 4.831018460194812,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 428.25212933116677,
+        "speed_mps": 4.32718890867937,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 439.40422540062985,
+        "speed_mps": 4.751900065860816,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 406.2519722201806,
+    "peak_speed_mps": 5.127587031229416,
+    "sector_times_s": {
+      "straight": 58.320000000004995,
+      "bend": 20.16000000000237,
+      "hairpin": 11.440000000001731
+    },
+    "sector_progress_m": {
+      "straight": 290.93545973408527,
+      "bend": 100.28889218008976,
+      "hairpin": 54.94762030601461
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 89.9200000000091,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.4279262125492096,
+      0.40949174761772156
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 3,
+    "result": "finish",
+    "seconds": 90.64000000000946,
+    "progress": 1.0002343532685651,
+    "start_index": 308,
+    "yaw_rad": 0.06981317007977318,
+    "initial_speed_mps": 1,
+    "seed": 113,
+    "min_clearance_m": 0.38853507076007066,
+    "corner_entries": [
+      {
+        "progress_m": 5.094663554203265,
+        "speed_mps": 4.735485985492563,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 56.295966534364624,
+        "speed_mps": 4.4675155175343475,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 59.95471202005689,
+        "speed_mps": 4.388751227853443,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 92.23624857794499,
+        "speed_mps": 4.899512320303603,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 141.63571390793345,
+        "speed_mps": 4.596153118637552,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 157.50690647419833,
+        "speed_mps": 4.76946590668673,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 161.35352443497783,
+        "speed_mps": 4.722830380289007,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 240.69012708454176,
+        "speed_mps": 4.735222061084207,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 245.19931359568926,
+        "speed_mps": 4.938963278460146,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 262.8631168360729,
+        "speed_mps": 4.694277471994932,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 266.45759293000634,
+        "speed_mps": 4.612954664612629,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 345.7976569527351,
+        "speed_mps": 4.6355374194067425,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 360.2229889618603,
+        "speed_mps": 4.6917367003090105,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 366.1106046534104,
+        "speed_mps": 4.798896007486761,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 383.46984106183083,
+        "speed_mps": 4.275622764983086,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 394.716010219389,
+        "speed_mps": 4.693702649444436,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 405.5787156988167,
+    "peak_speed_mps": 5.099325680651051,
+    "sector_times_s": {
+      "straight": 58.640000000003724,
+      "bend": 20.400000000004063,
+      "hairpin": 11.600000000001673
+    },
+    "sector_progress_m": {
+      "straight": 289.8702487032525,
+      "bend": 101.07095586198778,
+      "hairpin": 55.27751113358593
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 90.64000000000946,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.40707290172576904,
+      0.6783576011657715
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 4,
+    "result": "finish",
+    "seconds": 90.96000000000963,
+    "progress": 1.0004921949522727,
+    "start_index": 411,
+    "yaw_rad": 0.13962634015954636,
+    "initial_speed_mps": 3,
+    "seed": 114,
+    "min_clearance_m": 0.39782356399235763,
+    "corner_entries": [
+      {
+        "progress_m": 11.362269362750197,
+        "speed_mps": 4.6278341621588455,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 15.397815382681927,
+        "speed_mps": 4.370383881200921,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 47.52242263306965,
+        "speed_mps": 4.869826134746614,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 96.71334754865467,
+        "speed_mps": 4.592777960154773,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 112.7804990430493,
+        "speed_mps": 4.718613365258361,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 116.59497742502828,
+        "speed_mps": 4.716337804773826,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 195.82741334764137,
+        "speed_mps": 4.766291523247666,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 200.4539460820738,
+        "speed_mps": 4.919778666260168,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 218.4117068761039,
+        "speed_mps": 4.677609073428147,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 221.639034494305,
+        "speed_mps": 4.5649785503437394,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 301.2627743596893,
+        "speed_mps": 4.630075807540954,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 315.35291796848776,
+        "speed_mps": 4.695510994603401,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 321.6080586591731,
+        "speed_mps": 4.788437652823645,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 338.8464103710422,
+        "speed_mps": 4.288088168794866,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 350.1363940061202,
+        "speed_mps": 4.466466567383754,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 406.2661005932981,
+        "speed_mps": 4.611319654035846,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 405.37374252686135,
+    "peak_speed_mps": 5.073817925333997,
+    "sector_times_s": {
+      "straight": 59.04000000000434,
+      "bend": 20.080000000003356,
+      "hairpin": 11.840000000001936
+    },
+    "sector_progress_m": {
+      "straight": 290.97734269704324,
+      "bend": 98.8456363212967,
+      "hairpin": 56.51076350853077
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 90.96000000000963,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.2532053291797638,
+      0.8611859679222107
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 5,
+    "result": "finish",
+    "seconds": 90.88000000000959,
+    "progress": 1.0002264078038787,
+    "start_index": 514,
+    "yaw_rad": -0.13962634015954636,
+    "initial_speed_mps": 1,
+    "seed": 115,
+    "min_clearance_m": 0.3316452708805868,
+    "corner_entries": [
+      {
+        "progress_m": 2.961400968939273,
+        "speed_mps": 4.804270280660947,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 52.15616382121297,
+        "speed_mps": 4.669912921860173,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 68.36581580671734,
+        "speed_mps": 4.772755349895701,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 72.2112304664391,
+        "speed_mps": 4.724454530130628,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 151.2127608179837,
+        "speed_mps": 4.780346460822114,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 155.86572327783531,
+        "speed_mps": 4.924298837842878,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 173.48455394900864,
+        "speed_mps": 4.6940917176964465,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 177.08564677904295,
+        "speed_mps": 4.576443532737381,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 256.53157713071397,
+        "speed_mps": 4.625037551673698,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 270.9422600302442,
+        "speed_mps": 4.70723073757362,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 276.84668978024376,
+        "speed_mps": 4.797189988078488,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 294.1679893320537,
+        "speed_mps": 4.294140160405984,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 305.38189926069356,
+        "speed_mps": 4.721030498665494,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 361.63961678469303,
+        "speed_mps": 4.662631818551626,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 413.08525923870616,
+        "speed_mps": 4.554498062874784,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 416.90787540433655,
+        "speed_mps": 4.42743236984988,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 405.3351711144537,
+    "peak_speed_mps": 5.086567076146195,
+    "sector_times_s": {
+      "straight": 58.96000000000803,
+      "bend": 20.320000000000853,
+      "hairpin": 11.600000000000707
+    },
+    "sector_progress_m": {
+      "straight": 290.7175364484249,
+      "bend": 99.92385588118094,
+      "hairpin": 55.573778784857325
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 90.88000000000959,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.29094794392585754,
+      0.7831172943115234
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 6,
+    "result": "finish",
+    "seconds": 90.16000000000922,
+    "progress": 1.0008160359182614,
+    "start_index": 617,
+    "yaw_rad": -0.06981317007977318,
+    "initial_speed_mps": 3,
+    "seed": 116,
+    "min_clearance_m": 0.3270436775967537,
+    "corner_entries": [
+      {
+        "progress_m": 7.550056599558559,
+        "speed_mps": 4.560963743155377,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 23.758908411153982,
+        "speed_mps": 4.813658548052916,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 27.6367726795944,
+        "speed_mps": 4.762522043254793,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 106.31877296444804,
+        "speed_mps": 4.838558653354318,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 111.36547227364008,
+        "speed_mps": 4.939583656663232,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 129.12075984604502,
+        "speed_mps": 4.732159851656833,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 132.37013602499246,
+        "speed_mps": 4.6306296939553455,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 211.89061497073962,
+        "speed_mps": 4.663667452399071,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 226.0828395986112,
+        "speed_mps": 4.7321191474879,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 231.98800945452,
+        "speed_mps": 4.817506851989546,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 249.44611205691982,
+        "speed_mps": 4.335178126069776,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 260.6801613236166,
+        "speed_mps": 4.563685032483584,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 316.93001349289597,
+        "speed_mps": 4.733843976340564,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 368.304981237251,
+        "speed_mps": 4.660767281935687,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 372.0702731336369,
+        "speed_mps": 4.390917296144371,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 406.3182125697686,
+    "peak_speed_mps": 5.121513878770378,
+    "sector_times_s": {
+      "straight": 58.48000000000688,
+      "bend": 20.24000000000104,
+      "hairpin": 11.4400000000013
+    },
+    "sector_progress_m": {
+      "straight": 290.8630295021196,
+      "bend": 100.60892716100005,
+      "hairpin": 55.00625590665845
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 90.16000000000922,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.3621748685836792,
+      0.5040709972381592
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 7,
+    "result": "finish",
+    "seconds": 89.9200000000091,
+    "progress": 1.0006736701263081,
+    "start_index": 720,
+    "yaw_rad": 0.0,
+    "initial_speed_mps": 0,
+    "seed": 117,
+    "min_clearance_m": 0.3488756250728249,
+    "corner_entries": [
+      {
+        "progress_m": 61.78004105634659,
+        "speed_mps": 4.877040837654118,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 66.45370268562624,
+        "speed_mps": 4.944921812385281,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 84.31480452069627,
+        "speed_mps": 4.780916365095459,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 87.94795803409738,
+        "speed_mps": 4.662765714316021,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 167.1462834756239,
+        "speed_mps": 4.701425435086443,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 181.29411442155026,
+        "speed_mps": 4.782935252381689,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 187.6235142171346,
+        "speed_mps": 4.851128997142599,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 204.82197909410814,
+        "speed_mps": 4.401375971184613,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 216.1487712220374,
+        "speed_mps": 4.54974541262395,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 272.2930502384167,
+        "speed_mps": 4.707500216661281,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 323.6312533275865,
+        "speed_mps": 4.665817216570315,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 327.43719926087067,
+        "speed_mps": 4.418565144068944,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 359.45568020277597,
+        "speed_mps": 4.938761348095577,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 408.88872504470345,
+        "speed_mps": 4.669550388121045,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 425.15942431060967,
+        "speed_mps": 4.829438115258752,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 429.03687759882104,
+        "speed_mps": 4.7787793963022915,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 406.4947011730277,
+    "peak_speed_mps": 5.142892610337781,
+    "sector_times_s": {
+      "straight": 58.16000000000656,
+      "bend": 20.16000000000149,
+      "hairpin": 11.600000000001046
+    },
+    "sector_progress_m": {
+      "straight": 289.6416488246921,
+      "bend": 100.63110009313749,
+      "hairpin": 56.14195225520717
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 89.9200000000091,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.3411305844783783,
+      0.28744861483573914
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 8,
+    "result": "finish",
+    "seconds": 89.28000000000877,
+    "progress": 1.0000258172630554,
+    "start_index": 823,
+    "yaw_rad": 0.06981317007977318,
+    "initial_speed_mps": 2,
+    "seed": 118,
+    "min_clearance_m": 0.350426670912689,
+    "corner_entries": [
+      {
+        "progress_m": 17.24145458720818,
+        "speed_mps": 4.784958442260926,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 21.944162688711117,
+        "speed_mps": 5.004118539258279,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 39.52338574617261,
+        "speed_mps": 4.78916097297486,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 43.17900817281304,
+        "speed_mps": 4.68527777248956,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 122.28308116789961,
+        "speed_mps": 4.71114667672413,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 136.92201272101087,
+        "speed_mps": 4.806734430067233,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 142.9537756977421,
+        "speed_mps": 4.878306277044696,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 160.20042654466772,
+        "speed_mps": 4.379808747733801,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 171.5783586525128,
+        "speed_mps": 4.6122100436505304,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 227.61165587486386,
+        "speed_mps": 4.774153439375826,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 278.77203967126445,
+        "speed_mps": 4.655343737422599,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 282.91026161226625,
+        "speed_mps": 4.451688833155085,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 314.7720587657043,
+        "speed_mps": 4.938544783264202,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 364.36250052190775,
+        "speed_mps": 4.619907239163048,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 380.3067168202787,
+        "speed_mps": 4.834829140035348,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 384.19359912566284,
+        "speed_mps": 4.789787177949679,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 406.8456848323493,
+    "peak_speed_mps": 5.176497681419211,
+    "sector_times_s": {
+      "straight": 57.84000000000634,
+      "bend": 19.84000000000266,
+      "hairpin": 11.599999999999767
+    },
+    "sector_progress_m": {
+      "straight": 290.0652369561557,
+      "bend": 99.51231956440839,
+      "hairpin": 56.5481283117943
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 89.28000000000877,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.5869355797767639,
+      0.14574193954467773
+    ]
+  },
+  {
+    "track": "Nuerburgring",
+    "case": 9,
+    "result": "finish",
+    "seconds": 89.04000000000865,
+    "progress": 1.0006708509496736,
+    "start_index": 926,
+    "yaw_rad": 0.13962634015954636,
+    "initial_speed_mps": 4,
+    "seed": 119,
+    "min_clearance_m": 0.3551872293172462,
+    "corner_entries": [
+      {
+        "progress_m": 0.0,
+        "speed_mps": 4.0,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 77.65306830452789,
+        "speed_mps": 4.721867030547081,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 91.997172169523,
+        "speed_mps": 4.808270873175559,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 98.0535353185108,
+        "speed_mps": 4.854377868348401,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 115.34187609210562,
+        "speed_mps": 4.370551839074563,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 126.70478752753576,
+        "speed_mps": 4.948716812193617,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 183.2017497428028,
+        "speed_mps": 4.815106195594591,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 234.4138998566096,
+        "speed_mps": 4.705411151364997,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 238.1975720393059,
+        "speed_mps": 4.449029939196358,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 270.2040949641446,
+        "speed_mps": 4.9217396268247695,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 319.5550874883985,
+        "speed_mps": 4.694145939604424,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 335.90314628255203,
+        "speed_mps": 4.859938794491504,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 339.4363385878366,
+        "speed_mps": 4.817737382316864,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 418.85817896494666,
+        "speed_mps": 4.828825886360821,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 423.4790727049506,
+        "speed_mps": 5.022428694307912,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 441.1203170078919,
+        "speed_mps": 4.802330518946728,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 444.4248452049503,
+        "speed_mps": 4.722403243407206,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 407.37344349839117,
+    "peak_speed_mps": 5.194108757654333,
+    "sector_times_s": {
+      "straight": 57.44000000000487,
+      "bend": 19.84000000000236,
+      "hairpin": 11.760000000001417
+    },
+    "sector_progress_m": {
+      "straight": 289.6671978227597,
+      "bend": 99.94921075851573,
+      "hairpin": 56.79703491712419
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 89.04000000000865,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.8479999303817749,
+      0.08098264038562775
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 0,
+    "result": "finish",
+    "seconds": 71.03999999999944,
+    "progress": 1.0003038465232201,
+    "start_index": 0,
+    "yaw_rad": -0.13962634015954636,
+    "initial_speed_mps": 0,
+    "seed": 110,
+    "min_clearance_m": 0.4131287451558406,
+    "corner_entries": [
+      {
+        "progress_m": 51.600689053585455,
+        "speed_mps": 4.641928676237852,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 55.459779942108156,
+        "speed_mps": 4.105548908752476,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 77.59944689946741,
+        "speed_mps": 4.847753473435742,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 112.84734723509462,
+        "speed_mps": 4.820316224151834,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 116.20815030417845,
+        "speed_mps": 4.788197749955177,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 214.03965805240733,
+        "speed_mps": 4.743664782569682,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 250.02139583980772,
+        "speed_mps": 4.929658290381356,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 272.27945788766897,
+        "speed_mps": 4.862964188729562,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 313.2409024729934,
+        "speed_mps": 4.835701251267151,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 335.3552146221554,
+    "peak_speed_mps": 5.173778002280699,
+    "sector_times_s": {
+      "straight": 43.11999999999941,
+      "bend": 23.040000000000234,
+      "hairpin": 4.879999999999795
+    },
+    "sector_progress_m": {
+      "straight": 215.9116361712573,
+      "bend": 115.24092863752333,
+      "hairpin": 25.242649813374243
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 71.03999999999944,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.393877238035202,
+      0.11879799515008926
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 1,
+    "result": "finish",
+    "seconds": 70.87999999999936,
+    "progress": 1.000322369204097,
+    "start_index": 78,
+    "yaw_rad": -0.06981317007977318,
+    "initial_speed_mps": 2,
+    "seed": 111,
+    "min_clearance_m": 0.374475715120664,
+    "corner_entries": [
+      {
+        "progress_m": 16.230389720522908,
+        "speed_mps": 4.636956928423748,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 19.753263575689004,
+        "speed_mps": 4.174205211093165,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 42.12914124578154,
+        "speed_mps": 4.791410457791868,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 77.26378124260376,
+        "speed_mps": 4.806177230439705,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 80.61871051166875,
+        "speed_mps": 4.77767726124382,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 178.45850654154145,
+        "speed_mps": 4.735047545513287,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 214.4951394160037,
+        "speed_mps": 4.958550309264332,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 236.377995716381,
+        "speed_mps": 4.831886877873511,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 277.3806586031849,
+        "speed_mps": 4.867700954401979,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 335.5218140117805,
+    "peak_speed_mps": 5.185524506148717,
+    "sector_times_s": {
+      "straight": 42.71999999999894,
+      "bend": 23.200000000000806,
+      "hairpin": 4.95999999999961
+    },
+    "sector_progress_m": {
+      "straight": 214.6279557555253,
+      "bend": 116.18357360632763,
+      "hairpin": 25.5902846499269
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 70.87999999999936,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.6603242754936218,
+      0.18317092955112457
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 2,
+    "result": "finish",
+    "seconds": 70.87999999999936,
+    "progress": 1.0005825048066217,
+    "start_index": 156,
+    "yaw_rad": 0.0,
+    "initial_speed_mps": 4,
+    "seed": 112,
+    "min_clearance_m": 0.37213615289570684,
+    "corner_entries": [
+      {
+        "progress_m": 6.610360869430679,
+        "speed_mps": 4.807699647636452,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 41.739760446067635,
+        "speed_mps": 4.815628707481587,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 44.720603948297594,
+        "speed_mps": 4.843868836949914,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 142.8112444029814,
+        "speed_mps": 4.7303280573019855,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 179.17224830401645,
+        "speed_mps": 5.0067307814175,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 201.01702416715958,
+        "speed_mps": 4.8347972500274805,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 241.98925795111373,
+        "speed_mps": 4.839176039602169,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 337.0496354364037,
+        "speed_mps": 4.632910905543549,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 340.6085788093586,
+        "speed_mps": 4.181636150267662,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 335.61449693428926,
+    "peak_speed_mps": 5.1708162810803895,
+    "sector_times_s": {
+      "straight": 42.79999999999982,
+      "bend": 23.279999999998857,
+      "hairpin": 4.800000000000679
+    },
+    "sector_progress_m": {
+      "straight": 215.47890816886948,
+      "bend": 116.21479667848268,
+      "hairpin": 24.800792086936525
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 70.87999999999936,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.5889033675193787,
+      0.2297724038362503
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 3,
+    "result": "finish",
+    "seconds": 71.19999999999952,
+    "progress": 1.0004084746992592,
+    "start_index": 234,
+    "yaw_rad": 0.06981317007977318,
+    "initial_speed_mps": 1,
+    "seed": 113,
+    "min_clearance_m": 0.4126241295414097,
+    "corner_entries": [
+      {
+        "progress_m": 6.236830970415582,
+        "speed_mps": 4.82943332030188,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 9.256213933528159,
+        "speed_mps": 4.878671867038939,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 107.50945684410453,
+        "speed_mps": 4.7421638615824975,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 143.4093591944064,
+        "speed_mps": 4.9185725540557685,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 165.19970384389325,
+        "speed_mps": 4.81118973382545,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 206.44657157352202,
+        "speed_mps": 4.820320094968167,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 301.4908619378541,
+        "speed_mps": 4.587194746144293,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 305.0537167927047,
+        "speed_mps": 4.197733650770636,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 327.4484921977573,
+        "speed_mps": 4.821297536790419,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 335.23249227672466,
+    "peak_speed_mps": 5.1537621633782695,
+    "sector_times_s": {
+      "straight": 42.87999999999974,
+      "bend": 23.51999999999976,
+      "hairpin": 4.800000000000017
+    },
+    "sector_progress_m": {
+      "straight": 215.50869981371187,
+      "bend": 116.12455421020945,
+      "hairpin": 24.79923825280281
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 71.19999999999952,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.2982925474643707,
+      0.24248990416526794
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 4,
+    "result": "finish",
+    "seconds": 71.19999999999952,
+    "progress": 1.0000021401870445,
+    "start_index": 312,
+    "yaw_rad": 0.13962634015954636,
+    "initial_speed_mps": 3,
+    "seed": 114,
+    "min_clearance_m": 0.3929664073711847,
+    "corner_entries": [
+      {
+        "progress_m": 71.72639860397845,
+        "speed_mps": 4.71007420052781,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 107.91692434732937,
+        "speed_mps": 4.945049286338393,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 129.66187143958413,
+        "speed_mps": 4.790555666681004,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 170.82192196558728,
+        "speed_mps": 4.824369460539709,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 265.70259776633134,
+        "speed_mps": 4.577623217397147,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 269.21906076108576,
+        "speed_mps": 4.208107546142855,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 291.6148318612566,
+        "speed_mps": 4.800635390412451,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 326.994146367315,
+        "speed_mps": 4.808691653890305,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 329.9977561204116,
+        "speed_mps": 4.861155934326211,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 335.08772058940957,
+    "peak_speed_mps": 5.147551485467703,
+    "sector_times_s": {
+      "straight": 43.35999999999987,
+      "bend": 22.87999999999967,
+      "hairpin": 4.9599999999999795
+    },
+    "sector_progress_m": {
+      "straight": 216.6765554092396,
+      "bend": 114.0134332154343,
+      "hairpin": 25.59773196473492
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 71.19999999999952,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.5068310499191284,
+      0.4161202311515808
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 5,
+    "result": "finish",
+    "seconds": 71.43999999999964,
+    "progress": 1.0002050627084507,
+    "start_index": 390,
+    "yaw_rad": -0.13962634015954636,
+    "initial_speed_mps": 1,
+    "seed": 115,
+    "min_clearance_m": 0.37727945389726797,
+    "corner_entries": [
+      {
+        "progress_m": 36.140992006607945,
+        "speed_mps": 4.693482035288738,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 72.27552260962946,
+        "speed_mps": 4.907980540973142,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 94.34211252259232,
+        "speed_mps": 4.7875187420154175,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 135.3802356680313,
+        "speed_mps": 4.803024252130379,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 230.2793961135747,
+        "speed_mps": 4.532706643798999,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 233.82341921855806,
+        "speed_mps": 4.185499081664321,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 256.1105156660316,
+        "speed_mps": 4.763651864476022,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 291.3851405239211,
+        "speed_mps": 4.7828770793747015,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 294.376310554068,
+        "speed_mps": 4.837877747022112,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 334.920019237284,
+    "peak_speed_mps": 5.136478071722007,
+    "sector_times_s": {
+      "straight": 43.28000000000159,
+      "bend": 23.359999999998553,
+      "hairpin": 4.7999999999995
+    },
+    "sector_progress_m": {
+      "straight": 215.34460155366517,
+      "bend": 116.17158744300275,
+      "hairpin": 24.84383024061637
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 71.43999999999964,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.8204391002655029,
+      0.5836118459701538
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 6,
+    "result": "finish",
+    "seconds": 71.91999999999989,
+    "progress": 1.0002512222090414,
+    "start_index": 468,
+    "yaw_rad": -0.06981317007977318,
+    "initial_speed_mps": 3,
+    "seed": 116,
+    "min_clearance_m": 0.3860899062075972,
+    "corner_entries": [
+      {
+        "progress_m": 0.5611913535894644,
+        "speed_mps": 3.8810255405048877,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 36.51550470824867,
+        "speed_mps": 4.8773991519136715,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 58.40681966188177,
+        "speed_mps": 4.748304734882207,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 99.53525905413787,
+        "speed_mps": 4.785561249905899,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 194.52512677927496,
+        "speed_mps": 4.504049713682148,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 198.0394687963431,
+        "speed_mps": 4.16652148744189,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 220.58102249007695,
+        "speed_mps": 4.714041589053785,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 255.6001637938682,
+        "speed_mps": 4.738179347673103,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 258.9569919068863,
+        "speed_mps": 4.820612910298781,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 334.45646526533585,
+    "peak_speed_mps": 5.099488661566921,
+    "sector_times_s": {
+      "straight": 43.75999999999984,
+      "bend": 23.04000000000064,
+      "hairpin": 5.1199999999994095
+    },
+    "sector_progress_m": {
+      "straight": 216.79665613754645,
+      "bend": 113.64659766484249,
+      "hairpin": 25.93321146294676
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 71.91999999999989,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.7976939082145691,
+      0.8967929482460022
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 7,
+    "result": "finish",
+    "seconds": 72.16000000000001,
+    "progress": 1.000964854162169,
+    "start_index": 546,
+    "yaw_rad": 0.0,
+    "initial_speed_mps": 0,
+    "seed": 117,
+    "min_clearance_m": 0.42876101719754844,
+    "corner_entries": [
+      {
+        "progress_m": 1.0435131551567736,
+        "speed_mps": 3.974548590942914,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 23.102822438499373,
+        "speed_mps": 4.767764056172666,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 63.92612240964647,
+        "speed_mps": 4.806128103832064,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 158.83272737837908,
+        "speed_mps": 4.515635047279848,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 162.69694164686427,
+        "speed_mps": 4.128397480462975,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 184.80330856379825,
+        "speed_mps": 4.746493580764406,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 220.3552556064766,
+        "speed_mps": 4.774760149541142,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 223.25939710683483,
+        "speed_mps": 4.845267769178486,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 321.17873030887665,
+        "speed_mps": 4.661467901950027,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 334.47072302309635,
+    "peak_speed_mps": 5.097997707823054,
+    "sector_times_s": {
+      "straight": 43.51999999999969,
+      "bend": 23.600000000000556,
+      "hairpin": 5.039999999999761
+    },
+    "sector_progress_m": {
+      "straight": 215.50554645101192,
+      "bend": 115.70567953908574,
+      "hairpin": 25.419497032998436
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 72.16000000000001,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.4912097454071045,
+      0.8017265200614929
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 8,
+    "result": "finish",
+    "seconds": 71.51999999999968,
+    "progress": 1.0009997245161673,
+    "start_index": 624,
+    "yaw_rad": 0.06981317007977318,
+    "initial_speed_mps": 2,
+    "seed": 118,
+    "min_clearance_m": 0.40360523794031056,
+    "corner_entries": [
+      {
+        "progress_m": 28.304532938557713,
+        "speed_mps": 4.801911115436119,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 123.30811520749378,
+        "speed_mps": 4.572122115520805,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 127.1274416040246,
+        "speed_mps": 4.15042131378504,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 149.62687088413588,
+        "speed_mps": 4.794501649388947,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 184.4932736539742,
+        "speed_mps": 4.7924924989286515,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 187.4884547132312,
+        "speed_mps": 4.846171142081533,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 285.6300120264508,
+        "speed_mps": 4.686630742682596,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 321.6975066098033,
+        "speed_mps": 4.901236089694083,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 343.75204313148043,
+        "speed_mps": 4.809118965856519,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 335.12314687544944,
+    "peak_speed_mps": 5.1323927864437,
+    "sector_times_s": {
+      "straight": 43.43999999999913,
+      "bend": 23.119999999999905,
+      "hairpin": 4.9600000000006474
+    },
+    "sector_progress_m": {
+      "straight": 216.34493272445144,
+      "bend": 114.83596291015658,
+      "hairpin": 25.462251240840942
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 71.51999999999968,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.4178282916545868,
+      0.5183848142623901
+    ]
+  },
+  {
+    "track": "BrandsHatch",
+    "case": 9,
+    "result": "finish",
+    "seconds": 71.19999999999952,
+    "progress": 1.0004413898098563,
+    "start_index": 702,
+    "yaw_rad": 0.13962634015954636,
+    "initial_speed_mps": 4,
+    "seed": 119,
+    "min_clearance_m": 0.35789857426244687,
+    "corner_entries": [
+      {
+        "progress_m": 87.630276184353,
+        "speed_mps": 4.593055804953144,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 91.4878607716116,
+        "speed_mps": 4.139695100114529,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 113.8122996263867,
+        "speed_mps": 4.821491113589782,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 148.92788179336557,
+        "speed_mps": 4.825199947234307,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 151.94562505578875,
+        "speed_mps": 4.88022586622309,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 250.34385419785914,
+        "speed_mps": 4.704771161636412,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 286.096930217027,
+        "speed_mps": 4.892249362933015,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 308.21582311644136,
+        "speed_mps": 4.836418389108715,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 348.9994752892527,
+        "speed_mps": 4.812306186320313,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 335.24421950135394,
+    "peak_speed_mps": 5.14421062318869,
+    "sector_times_s": {
+      "straight": 42.959999999999226,
+      "bend": 23.280000000000033,
+      "hairpin": 4.960000000000264
+    },
+    "sector_progress_m": {
+      "straight": 215.24754275173143,
+      "bend": 115.69463131725882,
+      "hairpin": 25.50204543236299
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 71.19999999999952,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.13692635297775269,
+      0.34202298521995544
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 0,
+    "result": "finish",
+    "seconds": 53.199999999997985,
+    "progress": 1.0001841523669484,
+    "start_index": 0,
+    "yaw_rad": -0.13962634015954636,
+    "initial_speed_mps": 0,
+    "seed": 110,
+    "min_clearance_m": 0.13209308911885723,
+    "corner_entries": [
+      {
+        "progress_m": 26.61205799803008,
+        "speed_mps": 4.436345537417797,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 31.646750561532997,
+        "speed_mps": 4.68980712637435,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 65.18075736085984,
+        "speed_mps": 4.241590967979633,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 97.83817321585292,
+        "speed_mps": 4.646692008424808,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 105.80558597844421,
+        "speed_mps": 4.6276480618484035,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 112.971161086916,
+        "speed_mps": 4.573047533592973,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 116.4737214692789,
+        "speed_mps": 4.728998590614966,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 139.5266859755461,
+        "speed_mps": 4.9612478161672495,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 142.27330913106135,
+        "speed_mps": 4.731764773248649,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 146.07816309386484,
+        "speed_mps": 4.798986853667943,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 192.68283726424002,
+        "speed_mps": 4.844316653791727,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 200.2400036972272,
+        "speed_mps": 4.442985897150755,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 218.61545739530703,
+        "speed_mps": 4.72361047094328,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 232.32723235840604,
+        "speed_mps": 4.734949293634839,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 257.559205395175,
+    "peak_speed_mps": 5.153881464174815,
+    "sector_times_s": {
+      "straight": 32.23999999999759,
+      "bend": 8.160000000000238,
+      "hairpin": 12.800000000000153
+    },
+    "sector_progress_m": {
+      "straight": 159.1308399123427,
+      "bend": 39.8370257523751,
+      "hairpin": 61.791339730455206
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 53.199999999997985,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.6411699652671814,
+      0.6090938448905945
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 1,
+    "result": "finish",
+    "seconds": 53.119999999998,
+    "progress": 1.0010261886697556,
+    "start_index": 73,
+    "yaw_rad": -0.06981317007977318,
+    "initial_speed_mps": 2,
+    "seed": 111,
+    "min_clearance_m": 0.14743216374138643,
+    "corner_entries": [
+      {
+        "progress_m": 0.9752865391917851,
+        "speed_mps": 3.718660372502176,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 5.978707979807808,
+        "speed_mps": 4.712844619609428,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 39.138093964224254,
+        "speed_mps": 4.354685253679196,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 72.30650194392857,
+        "speed_mps": 4.687942716265453,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 79.87364287448722,
+        "speed_mps": 4.66704543513631,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 87.48690515898923,
+        "speed_mps": 4.55691068505439,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 90.53754728096098,
+        "speed_mps": 4.696051841624741,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 113.65972426656279,
+        "speed_mps": 4.955651116827018,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 116.8616640205519,
+        "speed_mps": 4.719207084644057,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 120.16924519793804,
+        "speed_mps": 4.789994003129631,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 167.19706581780477,
+        "speed_mps": 4.870900314400356,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 174.34285038777003,
+        "speed_mps": 4.514766643434704,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 192.7432418825761,
+        "speed_mps": 4.704821148265492,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 206.48862750756982,
+        "speed_mps": 4.736004526443887,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 257.85873368575454,
+    "peak_speed_mps": 5.159463739445447,
+    "sector_times_s": {
+      "straight": 31.99999999999776,
+      "bend": 8.240000000000139,
+      "hairpin": 12.880000000000104
+    },
+    "sector_progress_m": {
+      "straight": 159.64032514034943,
+      "bend": 39.97003332554189,
+      "hairpin": 61.368375219861235
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 53.119999999998,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.3527904450893402,
+      0.524693489074707
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 2,
+    "result": "finish",
+    "seconds": 52.799999999998064,
+    "progress": 1.0000315378250653,
+    "start_index": 147,
+    "yaw_rad": 0.0,
+    "initial_speed_mps": 4,
+    "seed": 112,
+    "min_clearance_m": 0.09588175064072577,
+    "corner_entries": [
+      {
+        "progress_m": 13.184776812742626,
+        "speed_mps": 4.297461716431411,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 45.894861305433324,
+        "speed_mps": 4.673504011621503,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 53.89627926907511,
+        "speed_mps": 4.6602234156179465,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 61.09323172139406,
+        "speed_mps": 4.59315033507933,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 64.20094163245321,
+        "speed_mps": 4.718064815366808,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 87.75389504198111,
+        "speed_mps": 5.0154349806541845,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 90.48082172520125,
+        "speed_mps": 4.74661719687954,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 93.90783754418928,
+        "speed_mps": 4.7856357888987295,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 140.96229033681237,
+        "speed_mps": 4.871906573220001,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 148.21339843033152,
+        "speed_mps": 4.566677884825742,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 166.66074505280935,
+        "speed_mps": 4.720941748928476,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 180.40468370294832,
+        "speed_mps": 4.745384858686038,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 235.42641205698473,
+        "speed_mps": 4.499357677790067,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 240.5264163844379,
+        "speed_mps": 4.726072490270174,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 257.91941707561506,
+    "peak_speed_mps": 5.167560719043769,
+    "sector_times_s": {
+      "straight": 31.75999999999884,
+      "bend": 8.160000000000023,
+      "hairpin": 12.8799999999992
+    },
+    "sector_progress_m": {
+      "straight": 158.47348689287702,
+      "bend": 39.959066341969674,
+      "hairpin": 62.28686384076633
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 52.799999999998064,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.3542899489402771,
+      0.47329142689704895
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 3,
+    "result": "finish",
+    "seconds": 52.87999999999805,
+    "progress": 1.0007043084667384,
+    "start_index": 221,
+    "yaw_rad": 0.06981317007977318,
+    "initial_speed_mps": 1,
+    "seed": 113,
+    "min_clearance_m": 0.11278585593688747,
+    "corner_entries": [
+      {
+        "progress_m": 19.80555077421073,
+        "speed_mps": 4.716969667883742,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 27.818470481019887,
+        "speed_mps": 4.673696549483175,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 35.00336627623577,
+        "speed_mps": 4.5884271853269825,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 38.11657398186435,
+        "speed_mps": 4.725040359527058,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 61.41251754846718,
+        "speed_mps": 4.966717824383446,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 64.6462240029525,
+        "speed_mps": 4.76150791004367,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 67.96111958280375,
+        "speed_mps": 4.788854693091705,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 114.7342603234379,
+        "speed_mps": 4.866962407496697,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 122.31385869540222,
+        "speed_mps": 4.498793863017605,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 140.80239280209352,
+        "speed_mps": 4.753159207340298,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 154.197566056515,
+        "speed_mps": 4.773617787832901,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 209.39140378139066,
+        "speed_mps": 4.4941677190829825,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 214.51260427266448,
+        "speed_mps": 4.713458300575595,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 247.74154695577386,
+        "speed_mps": 4.357246165542715,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 258.01481591343986,
+    "peak_speed_mps": 5.175955862603507,
+    "sector_times_s": {
+      "straight": 32.07999999999913,
+      "bend": 7.999999999999815,
+      "hairpin": 12.799999999999102
+    },
+    "sector_progress_m": {
+      "straight": 159.6453710578442,
+      "bend": 39.4065360977298,
+      "hairpin": 61.842908757863825
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 52.87999999999805,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.47362837195396423,
+      0.41017529368400574
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 4,
+    "result": "finish",
+    "seconds": 52.95999999999803,
+    "progress": 1.0014161209796921,
+    "start_index": 295,
+    "yaw_rad": 0.13962634015954636,
+    "initial_speed_mps": 3,
+    "seed": 114,
+    "min_clearance_m": 0.14636027192928291,
+    "corner_entries": [
+      {
+        "progress_m": 1.6176129732214406,
+        "speed_mps": 4.540949288751731,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 9.072383909183486,
+        "speed_mps": 4.586766821242899,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 12.202223605439656,
+        "speed_mps": 4.70732391343061,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 35.35596969768949,
+        "speed_mps": 4.990539165762586,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 38.09898005210471,
+        "speed_mps": 4.7356181034187115,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 41.892219047548025,
+        "speed_mps": 4.808278969046791,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 88.55892972056233,
+        "speed_mps": 4.881428684211715,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 96.14481096829974,
+        "speed_mps": 4.4841620255338475,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 114.56858182439993,
+        "speed_mps": 4.7420892120200016,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 128.35382071309024,
+        "speed_mps": 4.793814557326664,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 183.38706502489464,
+        "speed_mps": 4.467390441847468,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 188.12085512463784,
+        "speed_mps": 4.708270041192802,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 221.60603159795653,
+        "speed_mps": 4.376707390958545,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 254.74610812133622,
+        "speed_mps": 4.6827756916005345,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 258.1203934041739,
+    "peak_speed_mps": 5.162629403312094,
+    "sector_times_s": {
+      "straight": 31.919999999999057,
+      "bend": 8.159999999999778,
+      "hairpin": 12.879999999999196
+    },
+    "sector_progress_m": {
+      "straight": 159.64041583049038,
+      "bend": 39.6250849576908,
+      "hairpin": 61.8148926159906
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 52.95999999999803,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.1815354973077774,
+      0.40084078907966614
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 5,
+    "result": "finish",
+    "seconds": 53.199999999997985,
+    "progress": 1.0011566512773933,
+    "start_index": 369,
+    "yaw_rad": -0.13962634015954636,
+    "initial_speed_mps": 1,
+    "seed": 115,
+    "min_clearance_m": 0.09128207771129496,
+    "corner_entries": [
+      {
+        "progress_m": 9.512781345759976,
+        "speed_mps": 4.970359858334405,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 12.198766448028323,
+        "speed_mps": 4.748011350858719,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 15.644591319434483,
+        "speed_mps": 4.804017141093932,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 62.50621415138477,
+        "speed_mps": 4.867944383630175,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 70.10707045487331,
+        "speed_mps": 4.523273599760017,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 88.5956793306903,
+        "speed_mps": 4.727135892996556,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 102.30595141447108,
+        "speed_mps": 4.746515640288161,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 157.22410179691647,
+        "speed_mps": 4.451280696691997,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 162.2581424148829,
+        "speed_mps": 4.708115209232501,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 195.65597946343797,
+        "speed_mps": 4.289724748469441,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 228.31486521807508,
+        "speed_mps": 4.674236365450889,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 236.3058145768501,
+        "speed_mps": 4.6695234742664,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 243.50017185695876,
+        "speed_mps": 4.594969625812053,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 247.01800127526434,
+        "speed_mps": 4.740709396342772,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 257.8127467480699,
+    "peak_speed_mps": 5.146526136330722,
+    "sector_times_s": {
+      "straight": 32.24000000000008,
+      "bend": 8.23999999999943,
+      "hairpin": 12.719999999998478
+    },
+    "sector_progress_m": {
+      "straight": 159.5917803971675,
+      "bend": 40.25728872705011,
+      "hairpin": 61.16367762385042
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 53.199999999997985,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.08329702913761139,
+      0.5257105827331543
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 6,
+    "result": "finish",
+    "seconds": 52.71999999999808,
+    "progress": 1.000923355528432,
+    "start_index": 443,
+    "yaw_rad": -0.06981317007977318,
+    "initial_speed_mps": 3,
+    "seed": 116,
+    "min_clearance_m": 0.14869460785103583,
+    "corner_entries": [
+      {
+        "progress_m": 36.664927700251866,
+        "speed_mps": 4.901519299695563,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 43.8986167542586,
+        "speed_mps": 4.58648895115693,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 62.491875883160446,
+        "speed_mps": 4.768049776994859,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 75.8952578111691,
+        "speed_mps": 4.771082373180194,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 130.98044827018754,
+        "speed_mps": 4.516437645128605,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 136.07465450286242,
+        "speed_mps": 4.7460145840150165,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 169.43138308912796,
+        "speed_mps": 4.385931325151444,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 202.32253459613295,
+        "speed_mps": 4.707421470875108,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 209.98761449985415,
+        "speed_mps": 4.678771816913154,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 217.5699641290674,
+        "speed_mps": 4.5868336623618005,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 220.69949893203545,
+        "speed_mps": 4.719619094686761,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 243.92074315423943,
+        "speed_mps": 4.99845049938348,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 246.6612676443597,
+        "speed_mps": 4.755335110114867,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 250.48892812580658,
+        "speed_mps": 4.825966382679997,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 258.23192393461386,
+    "peak_speed_mps": 5.185106831087359,
+    "sector_times_s": {
+      "straight": 31.91999999999976,
+      "bend": 7.999999999999204,
+      "hairpin": 12.799999999999114
+    },
+    "sector_progress_m": {
+      "straight": 159.65067135677322,
+      "bend": 39.31154378997098,
+      "hairpin": 61.9897087878677
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 52.71999999999808,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.20945525169372559,
+      0.308668315410614
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 7,
+    "result": "finish",
+    "seconds": 52.87999999999805,
+    "progress": 1.000047374513523,
+    "start_index": 517,
+    "yaw_rad": 0.0,
+    "initial_speed_mps": 0,
+    "seed": 117,
+    "min_clearance_m": 0.13376299895671265,
+    "corner_entries": [
+      {
+        "progress_m": 10.402044540774114,
+        "speed_mps": 4.872752709893821,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 18.063339099435638,
+        "speed_mps": 4.509670045103489,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 36.19856126831641,
+        "speed_mps": 4.749882440975249,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 50.00955350419284,
+        "speed_mps": 4.765202697138623,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 104.88218003087334,
+        "speed_mps": 4.469400551904204,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 109.93191827609274,
+        "speed_mps": 4.731934826153405,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 143.2911691893966,
+        "speed_mps": 4.3745833286309725,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 176.1277782096032,
+        "speed_mps": 4.714102422723033,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 184.14086289828694,
+        "speed_mps": 4.657884932228986,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 191.34344793261042,
+        "speed_mps": 4.599193807918608,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 194.4620385475814,
+        "speed_mps": 4.733108970617742,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 217.698445893515,
+        "speed_mps": 4.980552376327344,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 220.93440273467507,
+        "speed_mps": 4.723623401157569,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 224.25089362948555,
+        "speed_mps": 4.827789338175433,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 257.8435458775845,
+    "peak_speed_mps": 5.178959400066118,
+    "sector_times_s": {
+      "straight": 32.07999999999896,
+      "bend": 8.079999999999302,
+      "hairpin": 12.719999999999786
+    },
+    "sector_progress_m": {
+      "straight": 159.29103992077714,
+      "bend": 39.8444021594203,
+      "hairpin": 61.58810379738526
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 52.87999999999805,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.5076960921287537,
+      0.3664953112602234
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 8,
+    "result": "finish",
+    "seconds": 52.799999999998064,
+    "progress": 1.0014532475784406,
+    "start_index": 591,
+    "yaw_rad": 0.06981317007977318,
+    "initial_speed_mps": 2,
+    "seed": 118,
+    "min_clearance_m": 0.1473013110114013,
+    "corner_entries": [
+      {
+        "progress_m": 10.037846952079633,
+        "speed_mps": 4.722738304235492,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 23.870041777021726,
+        "speed_mps": 4.789143724322368,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 79.11470926474524,
+        "speed_mps": 4.391301931101633,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 83.72070162429779,
+        "speed_mps": 4.694737099115118,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 117.36346118762398,
+        "speed_mps": 4.2597838142782045,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 150.19976871213404,
+        "speed_mps": 4.690138818952013,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 157.80604798958103,
+        "speed_mps": 4.664639540215509,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 165.31584949357247,
+        "speed_mps": 4.5624129286635995,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 168.4278268747973,
+        "speed_mps": 4.699289634896449,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 191.82489713806942,
+        "speed_mps": 4.9933703385648975,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 194.58025080369728,
+        "speed_mps": 4.73036127016721,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 198.0014538928588,
+        "speed_mps": 4.783000687389726,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 245.25817324538366,
+        "speed_mps": 4.904674511444465,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 252.44578875677627,
+        "speed_mps": 4.507026104670842,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 258.29007272409274,
+    "peak_speed_mps": 5.178162355874438,
+    "sector_times_s": {
+      "straight": 31.839999999998895,
+      "bend": 8.399999999999409,
+      "hairpin": 12.55999999999976
+    },
+    "sector_progress_m": {
+      "straight": 158.65640773218902,
+      "bend": 41.24676327489928,
+      "hairpin": 61.186901717002456
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 52.799999999998064,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.7578837871551514,
+      0.4875217080116272
+    ]
+  },
+  {
+    "track": "Oschersleben",
+    "case": 9,
+    "result": "finish",
+    "seconds": 52.95999999999803,
+    "progress": 1.0012523621181237,
+    "start_index": 665,
+    "yaw_rad": 0.13962634015954636,
+    "initial_speed_mps": 4,
+    "seed": 119,
+    "min_clearance_m": 0.16257358845298603,
+    "corner_entries": [
+      {
+        "progress_m": 0.0,
+        "speed_mps": 4.0,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 52.73962886162275,
+        "speed_mps": 4.373514546036122,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 57.7483389099649,
+        "speed_mps": 4.679344750546661,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 91.27458031288592,
+        "speed_mps": 4.270989786993264,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 123.94513685552943,
+        "speed_mps": 4.62000196949711,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 131.8789450944373,
+        "speed_mps": 4.623860658442099,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 139.39680077006938,
+        "speed_mps": 4.506415117669131,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 142.4302230396411,
+        "speed_mps": 4.670046875109982,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 165.8026328160468,
+        "speed_mps": 5.016862314248588,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 168.53037855430716,
+        "speed_mps": 4.686190739363873,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 171.9129258602995,
+        "speed_mps": 4.7872696009885525,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 218.9805425878242,
+        "speed_mps": 4.842717870568049,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 226.18377162464972,
+        "speed_mps": 4.525140353050463,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 244.5874394803952,
+        "speed_mps": 4.672706044841046,
+        "mu": 1.0489
+      },
+      {
+        "progress_m": 258.31263038795305,
+        "speed_mps": 4.739188860165301,
+        "mu": 1.0489
+      }
+    ],
+    "reward": 258.0776996357132,
+    "peak_speed_mps": 5.160804920486883,
+    "sector_times_s": {
+      "straight": 32.07999999999822,
+      "bend": 8.079999999999579,
+      "hairpin": 12.800000000000228
+    },
+    "sector_progress_m": {
+      "straight": 159.82656098322428,
+      "bend": 39.4490509216883,
+      "hairpin": 61.762087730798726
+    },
+    "collision_xy": null,
+    "initial_durability": 100.0,
+    "final_durability": 100.0,
+    "final_mu": 1.0489,
+    "requested_laps": 1,
+    "completed_laps": 1,
+    "lap_records": [
+      {
+        "lap": 1,
+        "seconds": 52.95999999999803,
+        "start_durability": 100.0,
+        "end_durability": 100.0,
+        "last_applied_mu": 1.0489,
+        "end_mu": 1.0489
+      }
+    ],
+    "pit_stops": [],
+    "wear_rate_per_m": 0.0,
+    "start_xy_png": [
+      0.9297451376914978,
+      0.6726606488227844
+    ]
+  }
+]

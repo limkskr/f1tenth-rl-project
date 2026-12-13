@@ -1,0 +1,181 @@
+{
+  "dry_block": 80,
+  "steps_per_model": 524288,
+  "blocks": 16,
+  "seed": 1827,
+  "wear_rate": 0.006,
+  "start_durability": 100.0,
+  "cliff_below": 50.0,
+  "pit_service_seconds": 2.0,
+  "classical_threshold": 50.0,
+  "laps": [
+    20
+  ],
+  "cases_per_track": 5,
+  "sensor_frames": 4,
+  "speed_cap": 20.0,
+  "training_tracks": [
+    "Monza",
+    "Shanghai",
+    "Spielberg",
+    "Hockenheim",
+    "MexicoCity",
+    "YasMarina",
+    "IMS",
+    "SaoPaulo",
+    "Sepang",
+    "Austin",
+    "MoscowRaceway",
+    "Zandvoort"
+  ],
+  "validation_tracks": [
+    "Melbourne",
+    "Nuerburgring",
+    "BrandsHatch",
+    "Oschersleben"
+  ],
+  "mix_50": "arithmetic mean including the pit signal",
+  "initialization": "validation-selected dry weights",
+  "validation_interval": 32768,
+  "screening_cases_per_track": 2,
+  "pit_priority_reward": {
+    "wait_per_second": 1.5,
+    "progress_cost_per_meter": 1.25,
+    "braking_per_mps": 1.2,
+    "service_bonus": 12.0,
+    "timing": {
+      "request_cost": 6.0,
+      "safe_restart_bonus": 4.0,
+      "forecast_laps": 3,
+      "cliff_durability": 50.0,
+      "restart_progress_m": 0.5,
+      "defer_cost": 0.2
+    }
+  },
+  "screening_laps": [
+    20
+  ],
+  "driving_reward": {
+    "low_mps": 1.2,
+    "grace_s": 0.4,
+    "cost_per_s": 4.0,
+    "recovery_mps": 2.0,
+    "refund_fraction": 0.5,
+    "refund_cap": 1.5,
+    "corner_per_m": 0.45,
+    "clearance_m": 0.28,
+    "corner_curvature": 0.2,
+    "lateral_g": 0.85
+  },
+  "initial_driving_std": [
+    0.015,
+    0.05
+  ],
+  "pit_std_schedule": [
+    [
+      0,
+      0.1
+    ],
+    [
+      524288,
+      0.04
+    ]
+  ],
+  "initial_pit_exploration": {
+    "bias": -0.025,
+    "standard_deviation": 0.1
+  },
+  "sustained_wear": {
+    "race_order": [
+      20
+    ],
+    "grace_laps": 1.0,
+    "ramp_laps": 2.0,
+    "max_cost_per_s": 0.3
+  },
+  "pit_decision_interval": 12,
+  "training_start_schedule": {
+    "blocks": 16,
+    "bands": [
+      [
+        0.2,
+        60.0,
+        80.0
+      ],
+      [
+        0.15,
+        40.0,
+        60.0
+      ],
+      [
+        0.05,
+        25.0,
+        40.0
+      ]
+    ],
+    "decay": "linear to fresh over second half"
+  },
+  "pit_motion": {
+    "restart_seconds": 2.0,
+    "collision_cost": 60.0,
+    "restart_acceleration_mps2": 4.0,
+    "site_learning": {
+      "unsafe_stop_cost": 12.0,
+      "target_cost_per_s": 3.0,
+      "initial_request_seconds": 300.0
+    },
+    "braking_assist": true,
+    "brake_policy": {
+      "map_vote": 0.6,
+      "std": 0.2,
+      "unsafe_start_cost": 8.0,
+      "delay_per_s": 1.5,
+      "retry_seconds": 2.0,
+      "forward_seconds": 0.55,
+      "max_curvature": 0.07,
+      "risk_score_penalty": 0.1
+    },
+    "classical_threshold": 50.0,
+    "request_value": {
+      "forecast_laps": 3,
+      "initial_gain": 0.32,
+      "straight_progress": 2.5,
+      "time_cost": 2.25
+    },
+    "history_frames": 6
+  },
+  "dry_checkpoint_blocks": {
+    "50": 77,
+    "100": 34
+  },
+  "dry_selection_scope": "interim retest on previously evaluated test tracks",
+  "dynamics_observation": [
+    "yaw_rate",
+    "prev_steer",
+    "prev_speed"
+  ],
+  "start_xy_png": "fixed normalized spawn xy in the padded and rotated PNG, top-left origin",
+  "map_pose_observation": [
+    "x_png",
+    "y_png",
+    "heading_cos",
+    "heading_sin",
+    "reverse"
+  ],
+  "road_geometry_observation": {
+    "preview_m": [
+      3.0,
+      8.0,
+      16.0
+    ],
+    "side_clearance": "left and right LiDAR clearance from body"
+  },
+  "final_scenario": "basic",
+  "final_tracks": [
+    "Spa",
+    "Sochi",
+    "Silverstone",
+    "Budapest"
+  ],
+  "screening_only": true
+}

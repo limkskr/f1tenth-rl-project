@@ -1,0 +1,43 @@
+{
+  "block": 34,
+  "level": 1,
+  "parent_block": 24,
+  "step": 884736,
+  "block_steps": 16384,
+  "speed_profile": null,
+  "generalization": true,
+  "observe_dynamics": true,
+  "observe_start_xy": true,
+  "corner_starts": 0,
+  "offset_starts": 0,
+  "target_kl": 0.015,
+  "clip_range": 0.15,
+  "setup_wall_seconds": 2.43,
+  "learning_wall_seconds": 50.23,
+  "training_finishes": {
+    "Monza": 2,
+    "Shanghai": 1,
+    "Spielberg": 2,
+    "Hockenheim": 2,
+    "MexicoCity": 1,
+    "YasMarina": 1,
+    "IMS": 2,
+    "SaoPaulo": 2,
+    "Sepang": 1,
+    "Austin": 3,
+    "MoscowRaceway": 2,
+    "Zandvoort": 0
+  },
+  "checkpoint_sha256": "56a2cd0e42ef404ef52b395fbca1d08ba2c85d3298cace83b816c8268ca88e38",
+  "fixed_learning_rate": 0.00012,
+  "learning_rate_start": 0.00012,
+  "learning_rate_end": 0.00012,
+  "staged": true,
+  "observe_map_pose": true,
+  "observe_road_geometry": true,
+  "reverse_training_probability": 0.3,
+  "training_direction_starts": {
+    "forward": 26,
+    "reverse": 10
+  }
+}

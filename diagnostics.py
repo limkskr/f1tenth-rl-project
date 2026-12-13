@@ -1,141 +1,127 @@
+import csv
+import argparse
+import json
 from pathlib import Path
-import yaml
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from PIL import Image
 
 
-def load_track_map(assets_dir: Path, track: str):
-    """Load track occupancy map image and world extent from YAML."""
-    yaml_path = assets_dir / f"{track}_map.yaml"
-    if not yaml_path.is_file():
-        return None, None
-    meta = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
-    img_path = assets_dir / meta["image"]
-    if not img_path.is_file():
-        return None, None
-    img = np.asarray(Image.open(img_path).convert("L"))
-    res = float(meta["resolution"])
-    ox, oy = float(meta["origin"][0]), float(meta["origin"][1])
-    h, w = img.shape
-    extent = [ox, ox + w * res, oy, oy + h * res]
-    return img, extent
-
-
-def save_trace(folder, track, case, result, env, path, scans, curves):
+def save_trace(folder, track, case, result, env, path, scans, curves, commands, angles):
     """Align pre-action scans with position/curvature and mark the final pose."""
     path = np.asarray(path + [env.pose_row()])
     prefix = folder / f"{track}_{case}"
-    lidar_max = float(getattr(env, "lidar_max", 12.0))
-    fov_deg = float(getattr(env, "front_deg", 270.0))
-    half_fov = fov_deg / 2.0
-
-    scans = np.asarray(scans) * lidar_max
+    scans = np.asarray(scans) * 12
+    steering, targets = np.asarray(commands).T
     np.savez_compressed(
-        prefix.with_suffix(".npz"), path=path, lidar_m=scans, curvature=curves
+        prefix.with_suffix(".npz"), path=path, lidar_m=scans, curvature=curves,
+        steering_rad=steering, target_speed_mps=targets, result=result,
     )
-
-    plt.rcParams.update(
-        {"font.size": 9.5, "axes.edgecolor": "#cbd5e1", "axes.linewidth": 0.8}
-    )
-    fig, axes = plt.subplots(
-        1,
-        2,
-        figsize=(12.5, 4.8),
-        gridspec_kw={"width_ratios": [1.15, 1]},
-        layout="constrained",
-    )
-    fig.patch.set_facecolor("#ffffff")
-
-    # Left: Track Map + Trajectory colored by Curvature
-    ax0 = axes[0]
-    ax0.set_facecolor("#e2e8f0")
-    assets_dir = Path(__file__).resolve().parent / ".assets"
-    map_img, extent = load_track_map(assets_dir, track)
-    if map_img is not None:
-        ax0.imshow(
-            map_img, cmap="gray", origin="upper", extent=extent, alpha=0.85, zorder=1
-        )
-
-    ax0.plot(
-        *env.points.T,
-        color="#94a3b8",
-        linestyle="--",
-        linewidth=0.9,
-        alpha=0.7,
-        label="Centerline",
-        zorder=2,
-    )
-    dots = ax0.scatter(
-        path[:-1, 1], path[:-1, 2], c=curves, cmap="plasma", s=12, alpha=0.95, zorder=3
-    )
-
-    # Start & End markers
-    ax0.scatter(
-        path[0, 1],
-        path[0, 2],
-        marker="o",
-        s=55,
-        color="#10b981",
-        edgecolors="white",
-        linewidth=1.2,
-        label="Start",
-        zorder=4,
-    )
-    end_style = {
-        "finish": ("*", "#16a34a", 130),
-        "collision": ("X", "#dc2626", 90),
-        "timeout": ("s", "#d97706", 75),
-    }.get(result, ("X", "#dc2626", 90))
-    ax0.scatter(
-        path[-1, 1],
-        path[-1, 2],
-        marker=end_style[0],
-        color=end_style[1],
-        s=end_style[2],
-        edgecolors="white",
-        linewidth=1.0,
-        label=f"End ({result})",
-        zorder=5,
-    )
-
-    # Zoom view to track centerline bounds with padding
-    pad = 4.0
-    ax0.set_xlim(env.points[:, 0].min() - pad, env.points[:, 0].max() + pad)
-    ax0.set_ylim(env.points[:, 1].min() - pad, env.points[:, 1].max() + pad)
-    ax0.set_aspect("equal")
-    ax0.set_title("Trajectory & Track Curvature", fontweight="bold", pad=8)
-    ax0.set_xlabel("X (m)")
-    ax0.set_ylabel("Y (m)")
-    ax0.legend(loc="upper right", framealpha=0.9, fontsize=8)
-    cbar0 = fig.colorbar(dots, ax=ax0, fraction=0.046, pad=0.03)
-    cbar0.set_label("Centerline curvature (1/m)")
-
-    # Right: LiDAR Range Heatmap
-    ax1 = axes[1]
-    heat = ax1.imshow(
+    # Sensor angles follow the simulator's beam order from right to left.
+    right = scans[:, angles < -30].min(axis=1)
+    front = scans[:, np.abs(angles) <= 30].min(axis=1)
+    left = scans[:, angles > 30].min(axis=1)
+    rows = np.flatnonzero(path[1:, 0] > path[-1, 0] - 2)
+    with prefix.with_name(prefix.name + "_last2s.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["start_s", "end_s", "speed_before_mps", "speed_after_mps",
+                         "target_speed_mps", "steering_rad", "right_min_m",
+                         "front_min_m", "left_min_m", "curvature_per_m", "result"])
+        for i in rows:
+            writer.writerow([path[i, 0], path[i+1, 0], path[i, 4], path[i+1, 4],
+                             targets[i], steering[i], right[i], front[i], left[i],
+                             curves[i], result if i == len(commands)-1 else ""])
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
+    axes[0].plot(*env.points.T, color=".8", linewidth=1)
+    dots = axes[0].scatter(path[:-1, 1], path[:-1, 2], c=curves, s=8)
+    axes[0].scatter(*path[-1, 1:3], marker="x", color="red", label=result)
+    axes[0].legend()
+    axes[0].set_aspect("equal")
+    fig.colorbar(dots, ax=axes[0], label="Centerline curvature (1/m)")
+    heat = axes[1].imshow(
         scans.T,
         aspect="auto",
         origin="lower",
-        cmap="viridis",
         vmin=0,
-        vmax=lidar_max,
-        extent=[0, path[-1, 0], -half_fov, half_fov],
+        vmax=12,
+        extent=[0, path[-1, 0], -135, 135],
     )
-    ax1.axhline(0, color="white", linestyle=":", linewidth=0.8, alpha=0.6)
-    ax1.set_title(f"LiDAR Scan History ({int(fov_deg)}° FOV)", fontweight="bold", pad=8)
-    ax1.set(xlabel="Simulation time (s)", ylabel="LiDAR angle (deg)")
-    cbar1 = fig.colorbar(heat, ax=ax1, fraction=0.046, pad=0.03)
-    cbar1.set_label("Range (m)")
-
+    axes[1].set(xlabel="Simulation time (s)", ylabel="LiDAR angle (deg)")
+    fig.colorbar(heat, ax=axes[1], label="Range (m)")
     fig.suptitle(
-        f"{track}  |  Case {case}  |  Result: {result.upper()}  |  Time: {path[-1, 0]:.2f}s  |  Final Curvature: {env.curvature[env.segment]:.2f}/m",
-        fontsize=11,
-        fontweight="bold",
-        color="#0f172a",
+        f"{track} | start {case} | {result} | final curvature {env.curvature[env.segment]:.2f}/m"
     )
-    fig.savefig(prefix.with_suffix(".png"), dpi=150)
+    fig.savefig(prefix.with_suffix(".png"), dpi=140)
     plt.close(fig)
+
+
+def diagnose_failures(run, case_limit=1):
+    from stable_baselines3 import PPO
+    import torch
+    from run_ppo import ANGLES, evaluate, run_settings, write_json
+
+    torch.set_num_threads(1)
+    config = json.loads((run / "config.json").read_text(encoding="utf-8"))
+    settings = run_settings(config)
+    evaluation = run / "evaluation"
+    episodes = json.loads((evaluation / "test_episodes.json").read_text(encoding="utf-8"))
+    folder = evaluation / f"failure_diagnostics_{settings['speed_cap']:g}mps"
+    folder.mkdir(exist_ok=True)
+    model = PPO.load(run / "best.zip", device="cpu")
+    findings = []
+    for track in config["test"]:
+        track_rows = [row for row in episodes if row["track"] == track]
+        cases = [row["case"] for row in track_rows if row["result"] != "finish"][:case_limit]
+        if not cases:
+            continue
+        rows = evaluate(model, [track], config["weights"], len(track_rows), folder,
+                        trace_all=True, case_indices=cases, **settings)
+        for row in rows:
+            prefix = folder / f"{track}_{row['case']}"
+            with np.load(prefix.with_suffix(".npz")) as trace:
+                path, scans = trace["path"], trace["lidar_m"]
+                recent = path[1:, 0] > path[-1, 0] - 2
+                curvature = float(trace["final_curvature"])
+                zoom = prefix.with_name(prefix.name + "_last2s.png")
+                local_path = path[np.flatnonzero(recent)[0]:]
+                centerline = np.loadtxt(Path(__file__).parent / ".assets" / f"{track}_centerline.csv",
+                                        delimiter=",")[:, :2]
+                fig, (route, lidar) = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+                route.plot(*centerline.T, color=".8")
+                route.plot(*local_path[:, 1:3].T, color="teal")
+                route.scatter(*path[-1, 1:3], color="red", marker="x")
+                route.set(xlim=(local_path[:, 1].min() - 2, local_path[:, 1].max() + 2),
+                          ylim=(local_path[:, 2].min() - 2, local_path[:, 2].max() + 2),
+                          title=f"{track} | {row['result']}")
+                route.set_aspect("equal", adjustable="box")
+                heat = lidar.imshow(scans[recent].T, origin="lower", aspect="auto", vmin=0, vmax=12,
+                                    extent=[local_path[0, 0] - path[-1, 0], 0, ANGLES[0], ANGLES[-1]])
+                lidar.set(xlabel="Time before terminal (s)", ylabel="LiDAR angle (deg)")
+                fig.colorbar(heat, ax=lidar, label="Range (m)")
+                fig.savefig(zoom, dpi=140)
+                plt.close(fig)
+                findings.append(dict(**row, speed_cap=settings["speed_cap"], final_curvature_per_m=curvature,
+                                     track_curvature_p95_per_m=float(trace["track_curvature_p95"]),
+                                     max_last2s_curvature_per_m=float(trace["curvature"][recent].max()),
+                                     preterminal_speed_mps=float(path[-2, 4]),
+                                     preterminal_target_speed_mps=float(trace["target_speed_mps"][-1]),
+                                     preterminal_steering_rad=float(trace["steering_rad"][-1]),
+                                     final_front_m=float(scans[-1, np.abs(ANGLES) <= 30].min()),
+                                     final_left_m=float(scans[-1, ANGLES > 30].min()),
+                                     final_right_m=float(scans[-1, ANGLES < -30].min()),
+                                     plot=prefix.with_suffix(".png").name, last2s_plot=zoom.name))
+    write_json(folder / "summary.json", findings)
+    print(json.dumps(findings, indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Replay failed test cases and summarize pre-terminal LiDAR")
+    parser.add_argument("run", type=Path)
+    parser.add_argument("--case-limit", type=int, default=1)
+    args = parser.parse_args()
+    if args.case_limit < 1:
+        parser.error("--case-limit must be positive")
+    diagnose_failures(args.run, case_limit=args.case_limit)

@@ -1,0 +1,78 @@
+{
+  "mode": 0,
+  "pace": 8.0,
+  "sensor_frames": 4,
+  "seed": 1827,
+  "wear_rate": 0.006,
+  "residual_mix": false,
+  "observe_dynamics": true,
+  "observe_start_xy": true,
+  "observe_map_features": false,
+  "observe_map_pose": true,
+  "observe_road_geometry": true,
+  "final_scenario": "basic",
+  "replacement_bonus_steps": 262144,
+  "stall_penalty": 60.0,
+  "weights": {
+    "collision": 160.0,
+    "timeout": 160.0,
+    "finish": 100.0,
+    "time": 2.25
+  },
+  "straight_progress": 2.5,
+  "pit_priority_reward": {
+    "wait_per_second": 1.5,
+    "progress_cost_per_meter": 1.25,
+    "braking_per_mps": 1.2,
+    "service_bonus": 12.0,
+    "timing": {
+      "request_cost": 6.0,
+      "safe_restart_bonus": 4.0,
+      "forecast_laps": 3,
+      "cliff_durability": 50.0,
+      "restart_progress_m": 0.5,
+      "defer_cost": 0.2
+    }
+  },
+  "initial_pit_exploration": {
+    "bias": -0.025,
+    "standard_deviation": 0.1
+  },
+  "pit_confirm_steps": 1,
+  "pit_motion": {
+    "restart_seconds": 2.0,
+    "collision_cost": 60.0,
+    "restart_acceleration_mps2": 4.0,
+    "site_learning": {
+      "unsafe_stop_cost": 12.0,
+      "target_cost_per_s": 3.0,
+      "initial_request_seconds": 300.0
+    },
+    "braking_assist": true,
+    "brake_policy": {
+      "map_vote": 0.6,
+      "std": 0.2,
+      "unsafe_start_cost": 8.0,
+      "delay_per_s": 1.5,
+      "retry_seconds": 2.0,
+      "forward_seconds": 0.55,
+      "max_curvature": 0.07,
+      "risk_score_penalty": 0.1
+    },
+    "classical_threshold": 50.0,
+    "request_value": {
+      "forecast_laps": 3,
+      "initial_gain": 0.32,
+      "straight_progress": 2.5,
+      "time_cost": 2.25
+    },
+    "history_frames": 6
+  },
+  "cosine_learning_rate": {
+    "start_step": 98304,
+    "end_step": 524288,
+    "start_rate": 7.5e-05,
+    "end_rate": 5e-05
+  },
+  "race_laps": 20
+}
